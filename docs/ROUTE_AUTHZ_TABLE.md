@@ -6,7 +6,8 @@ Every API route registered in `server.js` is either authenticated via `Authoriza
 | :--- | :---: | :--- | :--- |
 | `GET /healthz` | Public | Anyone | Liveness check (`{ ok, status, demoMode, blockchainMode }`) |
 | `GET /api/config/public` | Public | Anyone | Exposes `demoMode` flag & non-sensitive Ethereum mode/address |
-| `POST /api/auth/login` | Public | Anyone (rate-limited) | Credential login (Staff email+password; Patient bill+accessCode/password) |
+| `POST /api/auth/login` | Public | Anyone (rate-limited) | Credential login (Staff email+password; Patient bill+accessCode/password); issues JWT + `HttpOnly; SameSite=Strict` session cookie |
+| `POST /api/auth/logout` | Public | Anyone | Clears the `HttpOnly` `sit_session` cookie cleanly |
 | `GET /api/auth/demo-accounts` | Public (`DEMO_MODE` only) | Mounted only if `DEMO_MODE=true` | Returns `404` when `DEMO_MODE=false` |
 | `POST /api/auth/demo-login` | Public (`DEMO_MODE` only) | Mounted only if `DEMO_MODE=true` | Returns `404` when `DEMO_MODE=false` |
 | `GET /api/auth/me` | Bearer JWT | Any active user | Allowed while `mustChangePassword=true` |

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.39;
 
 /**
  * @title SITStudentsHospitalLedger
@@ -43,6 +43,13 @@ contract SITStudentsHospitalLedger {
         uint256 timestamp
     );
 
+    event DepartmentNodeAuthorizationUpdated(
+        address indexed nodeAddress,
+        bool status,
+        address indexed updatedBy,
+        uint256 timestamp
+    );
+
     modifier onlyAuthorizedNode() {
         require(
             msg.sender == hospitalAdmin || authorizedHospitalNodes[msg.sender],
@@ -60,6 +67,7 @@ contract SITStudentsHospitalLedger {
         require(msg.sender == hospitalAdmin, "Only Hospital Admin can manage authorized signers");
         require(nodeAddress != address(0), "Invalid node address: cannot be zero address");
         authorizedHospitalNodes[nodeAddress] = status;
+        emit DepartmentNodeAuthorizationUpdated(nodeAddress, status, msg.sender, block.timestamp);
     }
 
     /**

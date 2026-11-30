@@ -25,6 +25,8 @@ class EthereumBlockchainClient {
         this.contract = null;
         this.initialized = false;
         this.initError = null;
+        this.lastRpcError = null;
+        this.degraded = false;
         this.init();
     }
 
@@ -82,17 +84,41 @@ class EthereumBlockchainClient {
                 : this.isEnabled()
                     ? `READ_ONLY_EVM (${config.BLOCKCHAIN_NETWORK_NAME})`
                     : 'LOCAL_HASH_CHAIN_FALLBACK',
+            degraded: Boolean(this.degraded),
+            lastRpcError: this.lastRpcError || null,
             note: this.initError || null
         };
     }
 
     async isHashAnchoredOnChain(hash) {
-        if (!this.isEnabled() || !hash) return null;
+        if (!this.isEnabled() || !hash) {
+            return {
+                anchored: false,
+                checkedOnChain: false,
+                degraded: false,
+                warning: this.isEnabled() ? 'Empty hash provided for on-chain check.' : 'On-chain EVM client not enabled.'
+            };
+        }
         try {
-            return Boolean(await this.contract.isHashAlreadyAnchored(hash));
+            const anchored = Boolean(await this.contract.isHashAlreadyAnchored(hash));
+            this.degraded = false;
+            this.lastRpcError = null;
+            return {
+                anchored,
+                checkedOnChain: true,
+                degraded: false,
+                warning: undefined
+            };
         } catch (err) {
-            console.warn('[EthereumClient] On-chain duplicate query failed, falling back to local ledger:', err.message);
-            return null;
+            this.degraded = true;
+            this.lastRpcError = err.message;
+            console.warn('[EthereumClient] DEGRADED: On-chain duplicate query failed, falling back to local ledger:', err.message);
+            return {
+                anchored: false,
+                checkedOnChain: false,
+                degraded: true,
+                warning: `Ethereum RPC unavailable during duplicate check: ${err.message}`
+            };
         }
     }
 

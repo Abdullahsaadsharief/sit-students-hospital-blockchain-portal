@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             downloadBtn.href = `/api/share/download?token=${encodeURIComponent(token)}`;
 
-            repTags.innerHTML = '';
+            repTags.replaceChildren();
             if (rep.keywords && rep.keywords.length > 0) {
                 rep.keywords.forEach(kw => {
                     const span = document.createElement('span');

@@ -31,9 +31,30 @@ if (config.TRUST_PROXY !== false) {
     app.set('trust proxy', config.TRUST_PROXY);
 }
 
-// Security Headers (Helmet)
+// Security Headers (Helmet with explicit CSP & HSTS)
 app.use(helmet({
-    contentSecurityPolicy: false, // Inline event handlers exist across legacy HTML templates; tracked in SECURITY_BACKLOG.md
+    contentSecurityPolicy: {
+        useDefaults: false,
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'"],
+            scriptSrcAttr: ["'unsafe-inline'"],
+            styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+            fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+            imgSrc: ["'self'", 'data:', 'blob:'],
+            frameSrc: ["'self'", 'blob:'],
+            objectSrc: ["'self'", 'blob:'],
+            connectSrc: ["'self'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'self'"],
+            ...(config.NODE_ENV === 'production' ? { upgradeInsecureRequests: [] } : {})
+        }
+    },
+    hsts: {
+        maxAge: 31536000,
+        includeSubDomains: true
+    },
     crossOriginEmbedderPolicy: false
 }));
 
@@ -133,6 +154,7 @@ const PUBLIC_API_ROUTES = new Set([
     'GET /healthz',
     'GET /api/config/public',
     'POST /api/auth/login',
+    'POST /api/auth/logout',
     'POST /api/reception/inquiries',
     'GET /api/verify/:reportId',
     'POST /api/verify/check-file/:reportId',
@@ -195,6 +217,7 @@ if (config.DEMO_MODE) {
 app.get('/api/config/public', authController.getPublicConfig);
 app.get('/api/auth/users', authenticate, authorizeRoles('Doctor', 'Lab Staff', 'Receptionist', 'Admin'), authController.getAllUsers);
 app.post('/api/auth/login', loginIpLimiter, loginIdentifierLimiter, authController.login);
+app.post('/api/auth/logout', authController.logout);
 app.post('/api/auth/change-password', authenticate, authController.changePassword);
 app.get('/api/auth/me', authenticate, authController.getCurrentUser);
 

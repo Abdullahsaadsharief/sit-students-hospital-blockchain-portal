@@ -116,7 +116,16 @@ async function uploadReport(req, res) {
         const existingReport = db.findReportByAnyHash(sourceHash);
         const onChainDup = await ethereumClient.isHashAnchoredOnChain(sourceHash);
 
-        if (existingBlock || existingReport || onChainDup === true) {
+        if (onChainDup && onChainDup.degraded) {
+            db.logAudit(
+                'ONCHAIN_DUPLICATE_CHECK_DEGRADED',
+                user.name,
+                `On-chain RPC unavailable during duplicate check for SHA-256 ${sourceHash.slice(0, 16)}... (${onChainDup.warning || 'RPC error'}). Verified against local ledger & DB.`
+            );
+        }
+
+        const isAnchoredOnChain = onChainDup === true || Boolean(onChainDup && onChainDup.anchored === true);
+        if (existingBlock || existingReport || isAnchoredOnChain) {
             const existingId = existingReport ? existingReport.reportId : (existingBlock ? existingBlock.data.reportId : 'ON_CHAIN_RECORD');
             db.logAudit(
                 'DUPLICATE_REPORT_PREVENTED',

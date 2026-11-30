@@ -55,9 +55,27 @@ function verifyBearerToken(token) {
     return { ok: true, user, decoded };
 }
 
+function extractSessionCookie(req) {
+    const header = req.headers && req.headers.cookie;
+    if (!header || typeof header !== 'string') return null;
+    for (const part of header.split(';')) {
+        const idx = part.indexOf('=');
+        if (idx === -1) continue;
+        const name = part.slice(0, idx).trim();
+        if (name === 'sit_session') {
+            try {
+                return decodeURIComponent(part.slice(idx + 1).trim()) || null;
+            } catch (_) {
+                return null;
+            }
+        }
+    }
+    return null;
+}
+
 /**
  * Strict JWT authentication middleware.
- * Accepts tokens ONLY in the Authorization: Bearer header (rejects ?token= query strings).
+ * Accepts tokens in Authorization: Bearer header or HttpOnly session cookie (rejects ?token= query strings).
  */
 function authenticate(req, res, next) {
     const authHeader = req.headers['authorization'];
@@ -70,6 +88,8 @@ function authenticate(req, res, next) {
             success: false,
             message: 'Bearer tokens in URL query strings are not permitted. Use the Authorization header.'
         });
+    } else {
+        token = extractSessionCookie(req);
     }
 
     if (!token) {
@@ -91,10 +111,10 @@ function authenticate(req, res, next) {
 
         // Enforce forced password change gate before allowing any clinical/admin APIs
         if (user.mustChangePassword) {
-            const path = req.path || '';
+            const fullPath = (req.originalUrl || ((req.baseUrl || '') + (req.path || ''))).split('?')[0];
             const allowedWhileLocked = (
-                (req.method === 'GET' && path === '/api/auth/me') ||
-                (req.method === 'POST' && path === '/api/auth/change-password')
+                (req.method === 'GET' && fullPath === '/api/auth/me') ||
+                (req.method === 'POST' && fullPath === '/api/auth/change-password')
             );
             if (!allowedWhileLocked) {
                 return res.status(403).json({
@@ -120,8 +140,10 @@ function authenticate(req, res, next) {
  */
 function optionalAuthenticate(req, res, next) {
     const authHeader = req.headers['authorization'];
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-        const token = authHeader.slice(7).trim();
+    const token = (authHeader && authHeader.startsWith('Bearer '))
+        ? authHeader.slice(7).trim()
+        : extractSessionCookie(req);
+    if (token) {
         try {
             const result = verifyBearerToken(token);
             if (result.ok && !result.user.mustChangePassword) {

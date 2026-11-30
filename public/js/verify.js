@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const repairFileBtn = document.getElementById('repairFileBtn');
 
     function getOptionalAuthHeaders() {
-        const token = localStorage.getItem('hc_auth_token');
+        const token = sessionStorage.getItem('hc_auth_token');
         return token ? { 'Authorization': `Bearer ${token}` } : {};
     }
 
@@ -107,13 +107,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 statusIcon.textContent = '✓';
                 statusText.textContent = 'MATCH: REPORT AUTHENTIC';
                 statusDesc.textContent = (data.verificationMessage || 'Authentic report.') + ethNote;
-                matchSummary.innerHTML = `<span class="verify-match-ok">✓ Cryptographic integrity verified.${ethNote}</span>`;
+                const okSpan = document.createElement('span');
+                okSpan.className = 'verify-match-ok';
+                okSpan.textContent = `✓ Cryptographic integrity verified.${ethNote}`;
+                matchSummary.replaceChildren(okSpan);
             } else {
                 statusBadge.className = 'status-badge-big status-badge-mismatch';
                 statusIcon.textContent = '⚠️';
                 statusText.textContent = 'MISMATCH: TAMPERING DETECTED';
                 statusDesc.textContent = data.verificationMessage || 'Integrity check failed.';
-                matchSummary.innerHTML = '<span class="verify-match-err">⚠️ ALERT: Document integrity mismatch detected!</span>';
+                const errSpan = document.createElement('span');
+                errSpan.className = 'verify-match-err';
+                errSpan.textContent = '⚠️ ALERT: Document integrity mismatch detected!';
+                matchSummary.replaceChildren(errSpan);
             }
         } catch (err) {
             alert('Failed to connect to verification API: ' + err.message);

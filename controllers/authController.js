@@ -7,6 +7,39 @@ const { hashPassword, verifyPassword, verifyAgainstDummy } = require('../utils/p
 const { ethereumClient } = require('../blockchain/ethereumClient');
 const { cloudPersistence } = require('../utils/cloudPersistence');
 
+function setSessionCookie(res, token) {
+    const parts = [
+        `sit_session=${encodeURIComponent(token)}`,
+        'HttpOnly',
+        'SameSite=Strict',
+        'Path=/',
+        'Max-Age=28800'
+    ];
+    if (config.NODE_ENV === 'production') {
+        parts.push('Secure');
+    }
+    res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+function clearSessionCookie(res) {
+    const parts = [
+        'sit_session=',
+        'HttpOnly',
+        'SameSite=Strict',
+        'Path=/',
+        'Max-Age=0'
+    ];
+    if (config.NODE_ENV === 'production') {
+        parts.push('Secure');
+    }
+    res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+function logout(req, res) {
+    clearSessionCookie(res);
+    return res.json({ success: true, message: 'Signed out cleanly.' });
+}
+
 function signSessionToken(user) {
     return jwt.sign(
         {
@@ -107,6 +140,7 @@ function demoLogin(req, res) {
     }
 
     const token = signSessionToken(user);
+    setSessionCookie(res, token);
     db.logAudit('DEMO_USER_LOGIN', user.name, `Synthetic demo login via DEMO_MODE as ${user.role}`);
 
     return res.json({
@@ -190,6 +224,7 @@ function login(req, res) {
         });
         const refreshed = db.findUserById(user.id);
         const token = signSessionToken(refreshed);
+        setSessionCookie(res, token);
 
         db.logAudit('PATIENT_ACCESS_CODE_LOGIN', refreshed.name, `Patient authenticated via one-time access code (Bill: ${refreshed.billNumber}); password setup required.`);
 
@@ -212,6 +247,7 @@ function login(req, res) {
     }
 
     const token = signSessionToken(user);
+    setSessionCookie(res, token);
     db.logAudit('USER_LOGIN', user.name, `Authenticated successfully with role: ${user.role}`);
 
     return res.json({
@@ -271,6 +307,7 @@ function changePassword(req, res) {
     });
 
     const freshToken = signSessionToken(updated);
+    setSessionCookie(res, freshToken);
     db.logAudit('PASSWORD_CHANGED', updated.name, `Password updated and prior session tokens invalidated (ver=${nextVersion})`);
 
     return res.json({
@@ -294,6 +331,7 @@ module.exports = {
     getDemoAccounts,
     demoLogin,
     login,
+    logout,
     changePassword,
     getCurrentUser
 };

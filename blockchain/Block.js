@@ -73,11 +73,14 @@ class Block {
 
     /**
      * Lightweight proof-of-authority / consensus simulation for permissioned nodes
-     * @param {number} difficulty 
+     * Clamps difficulty to [0, 6] to prevent negative RangeError or CPU DoS infinite loops.
+     * @param {number} difficulty
      */
     mineBlock(difficulty = 2) {
-        const target = Array(difficulty + 1).join('0');
-        while (this.hash.substring(0, difficulty) !== target) {
+        const numericDiff = Number.isFinite(Number(difficulty)) ? Math.floor(Number(difficulty)) : 2;
+        const safeDifficulty = Math.max(0, Math.min(numericDiff, 6));
+        const target = '0'.repeat(safeDifficulty);
+        while (this.hash.substring(0, safeDifficulty) !== target) {
             this.nonce++;
             this.hash = this.calculateHash();
         }

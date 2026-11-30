@@ -542,7 +542,7 @@
     </main>
 
     <script>
-        let receptionToken = localStorage.getItem('sit_rec_token') || null;
+        let receptionToken = sessionStorage.getItem('sit_rec_token') || null;
         let receptionUser = null;
         let recDemoMode = false;
         let loadedInquiriesCache = [];
@@ -612,8 +612,8 @@
                 }
                 receptionToken = data.token;
                 receptionUser = data.user;
-                localStorage.setItem('sit_rec_token', data.token);
-                localStorage.setItem('sit_rec_user', JSON.stringify(data.user));
+                sessionStorage.setItem('sit_rec_token', data.token);
+                sessionStorage.setItem('sit_rec_user', JSON.stringify(data.user));
                 showReceptionWorkspace(data.user);
             } catch (err) {
                 alert('Login error: ' + err.message);
@@ -642,8 +642,8 @@
                 }
                 receptionToken = data.token;
                 receptionUser = data.user;
-                localStorage.setItem('sit_rec_token', data.token);
-                localStorage.setItem('sit_rec_user', JSON.stringify(data.user));
+                sessionStorage.setItem('sit_rec_token', data.token);
+                sessionStorage.setItem('sit_rec_user', JSON.stringify(data.user));
                 showReceptionWorkspace(data.user);
             } catch (err) {
                 alert('Login error: ' + err.message);
@@ -664,8 +664,9 @@
         function logoutReceptionist() {
             receptionToken = null;
             receptionUser = null;
-            localStorage.removeItem('sit_rec_token');
-            localStorage.removeItem('sit_rec_user');
+            sessionStorage.removeItem('sit_rec_token');
+            sessionStorage.removeItem('sit_rec_user');
+            fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
             document.getElementById('receptionAuthSection').style.display = 'block';
             document.getElementById('receptionWorkspaceSection').style.display = 'none';
         }
@@ -847,8 +848,8 @@
                     alert(data.message || 'Demo patient login failed.');
                     return;
                 }
-                localStorage.setItem('hc_auth_token', data.token);
-                localStorage.setItem('hc_current_user', JSON.stringify(data.user));
+                sessionStorage.setItem('hc_auth_token', data.token);
+                sessionStorage.setItem('hc_current_user', JSON.stringify(data.user));
                 window.location.href = '/portal';
             } catch (err) {
                 alert('Demo login error: ' + err.message);
@@ -876,8 +877,8 @@
                     alert(data.message || 'Invalid Bill Number or Access Code.');
                     return;
                 }
-                localStorage.setItem('hc_auth_token', data.token);
-                localStorage.setItem('hc_current_user', JSON.stringify(data.user));
+                sessionStorage.setItem('hc_auth_token', data.token);
+                sessionStorage.setItem('hc_current_user', JSON.stringify(data.user));
                 window.location.href = '/portal';
             } catch (err) {
                 alert('Patient login error: ' + err.message);

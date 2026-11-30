@@ -3,15 +3,14 @@ const multer = require('multer');
 
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB
 
-const ALLOWED_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.txt']);
-const ALLOWED_MIMES = new Set([
-    'application/pdf',
-    'image/png',
-    'image/jpeg',
-    'image/jpg',
-    'image/webp',
-    'text/plain'
-]);
+const ALLOWED_MIME_BY_EXT = {
+    '.pdf': new Set(['application/pdf']),
+    '.png': new Set(['image/png']),
+    '.jpg': new Set(['image/jpeg', 'image/jpg']),
+    '.jpeg': new Set(['image/jpeg', 'image/jpg']),
+    '.webp': new Set(['image/webp']),
+    '.txt': new Set(['text/plain'])
+};
 
 const storage = multer.memoryStorage();
 
@@ -24,9 +23,10 @@ const upload = multer({
     fileFilter: (req, file, cb) => {
         const ext = path.extname(file.originalname || '').toLowerCase();
         const mime = String(file.mimetype || '').toLowerCase();
+        const allowedMimesForExt = ALLOWED_MIME_BY_EXT[ext];
 
-        // Both extension AND MIME type must be allow-listed (magic bytes verified in controller)
-        if (ALLOWED_EXTENSIONS.has(ext) && ALLOWED_MIMES.has(mime)) {
+        // Strict extension-to-MIME pairing check (magic bytes also verified in controller)
+        if (allowedMimesForExt && allowedMimesForExt.has(mime)) {
             return cb(null, true);
         }
 
@@ -37,7 +37,7 @@ const upload = multer({
 });
 
 /**
- * Wraps multer.single(fieldName) so upload errors return structured 413/415/400 JSON instead of 500 HTML.
+ * Wraps multer.single(fieldName) so upload errors return structured 413/415/400/500 JSON.
  */
 function singleUpload(fieldName) {
     const mw = upload.single(fieldName);
@@ -56,10 +56,12 @@ function singleUpload(fieldName) {
                     message: `Upload error: ${err.message}`
                 });
             }
-            const status = err.statusCode || 415;
+            const status = Number.isInteger(err.statusCode) ? err.statusCode : 500;
             return res.status(status).json({
                 success: false,
-                message: err.message || 'Unsupported upload format.'
+                message: status === 500
+                    ? 'Internal server error while processing uploaded file.'
+                    : (err.message || 'Unsupported upload format.')
             });
         });
     };

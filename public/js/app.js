@@ -1,6 +1,6 @@
 // HealthChain Medical Consortium Client Engine
 let currentUser = null;
-let authToken = localStorage.getItem('hc_auth_token') || null;
+let authToken = sessionStorage.getItem('hc_auth_token') || null;
 
 let allReportsCache = [];
 let allPatientsCache = [];
@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await loadPublicServerConfig();
 
-    // Check if session exists in localStorage
-    const savedUserStr = localStorage.getItem('hc_current_user');
+    // Check if session exists in sessionStorage (or HttpOnly session cookie)
+    const savedUserStr = sessionStorage.getItem('hc_current_user');
     if (authToken && savedUserStr) {
         try {
             const res = await fetch('/api/auth/me', { headers: getAuthHeaders() });
@@ -247,8 +247,8 @@ async function loginAsDemoReceptionist() {
             alert(data.message || 'Demo Receptionist sign-in failed.');
             return;
         }
-        localStorage.setItem('sit_rec_token', data.token);
-        localStorage.setItem('sit_rec_user', JSON.stringify(data.user));
+        sessionStorage.setItem('sit_rec_token', data.token);
+        sessionStorage.setItem('sit_rec_user', JSON.stringify(data.user));
         window.location.href = '/reception';
     } catch (err) {
         alert('Login error: ' + err.message);
@@ -294,8 +294,8 @@ async function loginWithCredentials(emailOrId, password) {
         }
 
         if (data.user && data.user.role === 'Receptionist') {
-            localStorage.setItem('sit_rec_token', data.token);
-            localStorage.setItem('sit_rec_user', JSON.stringify(data.user));
+            sessionStorage.setItem('sit_rec_token', data.token);
+            sessionStorage.setItem('sit_rec_user', JSON.stringify(data.user));
             window.location.href = '/reception';
             return;
         }
@@ -327,8 +327,8 @@ async function loginAsReceptionistWithCredentials(email, password) {
             alert('Access denied: Only Receptionist or Hospital Admin accounts can open the Reception Desk.');
             return;
         }
-        localStorage.setItem('sit_rec_token', data.token);
-        localStorage.setItem('sit_rec_user', JSON.stringify(data.user));
+        sessionStorage.setItem('sit_rec_token', data.token);
+        sessionStorage.setItem('sit_rec_user', JSON.stringify(data.user));
         window.location.href = '/reception';
     } catch (err) {
         alert('Receptionist login error: ' + err.message);
@@ -352,8 +352,8 @@ function applySession(token, user) {
     authToken = token;
     currentUser = user;
     selectedDoctorPatientId = null;
-    localStorage.setItem('hc_auth_token', token);
-    localStorage.setItem('hc_current_user', JSON.stringify(user));
+    sessionStorage.setItem('hc_auth_token', token);
+    sessionStorage.setItem('hc_current_user', JSON.stringify(user));
 
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('appScreen').style.display = 'block';
@@ -439,14 +439,15 @@ function updateUserDisplay(user) {
 function showLoginScreen() {
     currentUser = null;
     authToken = null;
-    localStorage.removeItem('hc_auth_token');
-    localStorage.removeItem('hc_current_user');
+    sessionStorage.removeItem('hc_auth_token');
+    sessionStorage.removeItem('hc_current_user');
 
     document.getElementById('loginScreen').style.display = 'flex';
     document.getElementById('appScreen').style.display = 'none';
 }
 
 function logout() {
+    fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     showLoginScreen();
 }
 
