@@ -191,6 +191,7 @@ app.get('/reception', (req, res) => res.sendFile(path.join(__dirname, 'public', 
 app.get('/about', (req, res) => res.sendFile(path.join(__dirname, 'public', 'about.html'), SEND_FILE_OPTS));
 app.get('/departments', (req, res) => res.sendFile(path.join(__dirname, 'public', 'departments.html'), SEND_FILE_OPTS));
 app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'public', 'contact.html'), SEND_FILE_OPTS));
+app.get('/project-info', (req, res) => res.sendFile(path.join(__dirname, 'public', 'project-info.html'), SEND_FILE_OPTS));
 
 // Cache static hospital photos aggressively (7 days) while keeping HTML/CSS/JS ETag-revalidated
 app.use('/images', express.static(path.join(__dirname, 'public', 'images'), {

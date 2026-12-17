@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About This Project | Team, College &amp; Cybersecurity Architecture</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#162d4c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css" />
+    <style>
+        .proj-team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.35rem;
+        }
+        .proj-member-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--navy-primary);
+            border-radius: 10px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .proj-member-card.guide-card {
+            border-top-color: var(--teal-primary);
+        }
+        .proj-usn-pill {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+        }
+        .proj-guide-pill {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: #ccfbf1;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+        }
+        .proj-member-name {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-top: 0.2rem;
+        }
+        .proj-member-role {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--teal-dark);
+        }
+        .proj-member-desc {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: 0.2rem;
+        }
+        .proj-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.15rem;
+            margin-bottom: 2rem;
+        }
+        .proj-metric-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.35rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .proj-metric-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--teal-dark);
+            font-family: var(--font-mono);
+            line-height: 1.15;
+        }
+        .proj-metric-label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-top: 0.35rem;
+        }
+        .proj-metric-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+        .proj-sec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.35rem;
+        }
+        .proj-stack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.85rem;
+        }
+        .proj-stack-pill {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--bg-soft);
+            color: var(--navy-dark);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+        }
+        .proj-contract-bar {
+            margin-top: 1.5rem;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-left: 4px solid var(--teal-primary);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+        body.dark-mode .proj-member-card,
+        body.dark-mode .proj-metric-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark-mode .proj-member-name,
+        body.dark-mode .proj-metric-label {
+            color: #f8fafc;
+        }
+        body.dark-mode .proj-member-role,
+        body.dark-mode .proj-metric-num {
+            color: #2dd4bf;
+        }
+        body.dark-mode .proj-usn-pill {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+        body.dark-mode .proj-guide-pill {
+            background: rgba(20, 184, 166, 0.2);
+            color: #5eead4;
+            border-color: rgba(20, 184, 166, 0.4);
+        }
+        body.dark-mode .proj-stack-pill {
+            background: #0f172a;
+            color: #cbd5e1;
+            border-color: #334155;
+        }
+        body.dark-mode .proj-contract-bar {
+            background: rgba(13, 148, 136, 0.15);
+            border-color: rgba(20, 184, 166, 0.4);
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="top-utility-inner">
+            <div class="utility-left">
+                <span class="utility-pill">ACADEMIC MINI PROJECT &amp; ENGINEERING INFO</span>
+                <span>Department of Computer Science &amp; Engineering • Siddaganga Institute of Technology, Tumakuru</span>
+            </div>
+            <div class="utility-right">
+                <a href="/" class="utility-link">&larr; Back to Hospital Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOSPITAL NAVBAR -->
+    <nav class="hospital-navbar">
+        <div class="nav-container">
+            <a href="/" class="brand-identity">
+                <div class="hospital-crest">SIT</div>
+                <div>
+                    <div class="brand-title">SIT Hospital</div>
+                    <div class="brand-subtitle">Project Credits, Academic Details &amp; Security Architecture</div>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about.html">About Hospital</a></li>
+                <li><a href="/departments.html">Departments &amp; Doctors</a></li>
+                <li><a href="/contact.html">Patient Guide &amp; Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline" id="projThemeBtn">🌙 Dark</button>
+                <a href="/reception.html" class="btn btn-teal">🗂️ Reception Desk</a>
+                <a href="/portal" class="btn btn-primary">🏥 Hospital Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PROJECT HERO -->
+    <header class="hero-banner" style="padding: 2.75rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <span class="campus-tag">Mini Project • V Semester B.E. CSE • Academic Year 2026–27</span>
+            <h1 class="hero-heading" style="font-size: 2.15rem; max-width: 960px;">
+                Blockchain-Enabled Medical Document &amp; Diagnostic Management Portal <span>— Engineering &amp; Security Profile.</span>
+            </h1>
+            <p class="hero-lead" style="max-width: 900px;">
+                Developed by students of the <strong>Department of Computer Science &amp; Engineering</strong> at
+                <strong>Siddaganga Institute of Technology (SIT), Tumakuru</strong> as a full-stack cybersecurity and
+                blockchain mini project demonstrating zero-trust clinical records management, off-chain authenticated
+                encryption, cryptographic deduplication, and on-chain Ethereum Sepolia anchoring.
+            </p>
+            <div class="hero-cta-row" style="margin-bottom: 0;">
+                <a href="/portal" class="btn btn-primary">🏥 Open Hospital Portal</a>
+                <a href="/reception.html" class="btn btn-teal">🗂️ Reception &amp; Billing Desk</a>
+                <a href="/verify.html" class="btn btn-outline">🔍 Public Report Verifier</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROJECT TEAM & COLLEGE DETAILS -->
+    <section class="page-section">
+        <div class="section-header-block">
+            <div>
+                <div class="section-kicker">Siddaganga Institute of Technology (SIT), Tumakuru</div>
+                <h2 class="section-title">Project Team &amp; Academic Guidance</h2>
+            </div>
+            <p class="section-desc">
+                Built as a 5th Semester B.E. Computer Science &amp; Engineering Mini Project (2026–27) under faculty supervision at SIT Tumakuru.
+            </p>
+        </div>
+
+        <div class="proj-team-grid">
+            <div class="proj-member-card">
+                <span class="proj-usn-pill">USN: 1SI24CS003</span>
+                <div class="proj-member-name">Abdullah Saad Sharief</div>
+                <div class="proj-member-role">Core Architecture, Cryptography &amp; Blockchain</div>
+                <p class="proj-member-desc">
+                    Full-stack Node.js/Express &amp; portal architecture, AES-256-GCM encryption vault, SHA-256 deduplication engine, Ethereum Sepolia Solidity smart contract, Firebase Firestore persistence, OCR/Gemini AI pipeline, PDF/QR engine, and live Render deployment.
+                </p>
+            </div>
+
+            <div class="proj-member-card">
+                <span class="proj-usn-pill">USN: 1SI24CS064</span>
+                <div class="proj-member-name">Harsh Kumar Singh</div>
+                <div class="proj-member-role">Security Testing, API Config &amp; Middleware</div>
+                <p class="proj-member-desc">
+                    Adversarial bug-hunter testing (25/25 Jenkins CI checks), OWASP SAST security auditing (18/20), environment &amp; runtime configuration, HTTP defense headers (CSP, HSTS, rate limiters), and RBAC/upload validation middleware.
+                </p>
+            </div>
+
+            <div class="proj-member-card">
+                <span class="proj-usn-pill">USN: 1SI25CS404</span>
+                <div class="proj-member-name">H Abhishek</div>
+                <div class="proj-member-role">Frontend UI Layouts, Research &amp; Dataset</div>
+                <p class="proj-member-desc">
+                    Reception Desk &amp; portal UI flows, responsive light/dark theme styling, verification &amp; shared consultation cards, literature survey &amp; IEEE references, project documentation, and synthetic diagnostic PDF test dataset.
+                </p>
+            </div>
+
+            <div class="proj-member-card guide-card">
+                <span class="proj-guide-pill">FACULTY PROJECT GUIDE</span>
+                <div class="proj-member-name">Mrs. Nidhi L. G.</div>
+                <div class="proj-member-role">Assistant Professor, Dept. of CSE, SIT</div>
+                <p class="proj-member-desc">
+                    Project supervision, architectural review, clinical workflow evaluation, and academic mentoring throughout Phase I, Phase II, and Phase III at Siddaganga Institute of Technology, Tumakuru.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CYBERSECURITY & VERIFICATION SCORECARD -->
+    <div class="section-alt-wrapper">
+        <section class="page-section">
+            <div class="section-header-block">
+                <div>
+                    <div class="section-kicker">Security Engineering &amp; Automated Verification</div>
+                    <h2 class="section-title">Cybersecurity Controls &amp; Test Results</h2>
+                </div>
+                <p class="section-desc">
+                    Hardened against OWASP Top 10, cryptographic bypasses, file-upload spoofing, and tamper attacks — verified continuously by automated test suites.
+                </p>
+            </div>
+
+            <div class="proj-metrics-grid">
+                <div class="proj-metric-card">
+                    <div class="proj-metric-num">49 / 49</div>
+                    <div class="proj-metric-label">Unit &amp; Audit Regression Tests</div>
+                    <div class="proj-metric-sub">Auth, RBAC, Crypto, PDFs &amp; Firestore</div>
+                </div>
+                <div class="proj-metric-card">
+                    <div class="proj-metric-num">25 / 25</div>
+                    <div class="proj-metric-label">Adversarial Bug-Hunter Suite</div>
+                    <div class="proj-metric-sub">Exploit reproductions &amp; DoS guards</div>
+                </div>
+                <div class="proj-metric-card">
+                    <div class="proj-metric-num">18 / 20</div>
+                    <div class="proj-metric-label">OWASP SAST Security Checks</div>
+                    <div class="proj-metric-sub">CSP, HSTS, HttpOnly cookies, Solidity</div>
+                </div>
+                <div class="proj-metric-card">
+                    <div class="proj-metric-num">0 CVEs</div>
+                    <div class="proj-metric-label">Dependency Vulnerability Audit</div>
+                    <div class="proj-metric-sub">Zero High/Critical npm audit issues</div>
+                </div>
+            </div>
+
+            <div class="proj-sec-grid">
+                <div class="step-card">
+                    <span class="step-number">01 • AUTHENTICATED ENCRYPTION</span>
+                    <h3>Off-Chain AES-256-GCM Vault</h3>
+                    <p>
+                        Every uploaded report and prescription attachment is encrypted with AES-256-GCM (random 12-byte IV + 16-byte authentication tag). Any single-byte tampering of stored ciphertext immediately triggers a cryptographic mismatch alert.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">02 • BLOCKCHAIN IMMUTABILITY</span>
+                    <h3>SHA-256 Deduplication &amp; Sepolia EVM</h3>
+                    <p>
+                        Only pseudonymous IDs and SHA-256 document hashes are anchored on-chain (zero PII). Identical uploads are rejected with HTTP 409 Conflict before anchoring, eliminating redundant diagnostic storage.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">03 • ZERO-TRUST IDENTITY</span>
+                    <h3>5-Role RBAC, Scrypt &amp; One-Time Codes</h3>
+                    <p>
+                        Passwords use salted <code>scrypt</code> with constant-time <code>timingSafeEqual</code> verification. Reception issues 8-character single-use Access Codes encrypted at rest and wiped permanently on first patient sign-in.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">04 • TRANSPORT &amp; SESSION DEFENSE</span>
+                    <h3>Helmet CSP, HSTS &amp; HttpOnly Cookies</h3>
+                    <p>
+                        Enforces strict Content-Security-Policy, HSTS, <code>Cache-Control: no-store</code> on clinical APIs, <code>HttpOnly; SameSite=Strict</code> session cookies, <code>tokenVersion</code> revocation, and 429 brute-force rate limiters.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">05 • UPLOAD &amp; OCR ISOLATION</span>
+                    <h3>Magic-Byte Inspection &amp; Crash Guards</h3>
+                    <p>
+                        File uploads enforce a strict extension-to-MIME pairing map plus binary magic-byte checks (blocking spoofed PDFs/images). Malformed image uploads are safely isolated inside error-handled, timed OCR workers.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">06 • PRIVACY-FIRST SHARING</span>
+                    <h3>Revocable Links &amp; QR Provenance</h3>
+                    <p>
+                        Time-expiring consultation links use an isolated signing secret with instant <code>jti</code> revocation and <code>Referrer-Policy: no-referrer</code>. Public QR verification validates file integrity without revealing patient PII.
+                    </p>
+                </div>
+            </div>
+
+            <div class="proj-contract-bar">
+                <div>
+                    <div style="font-size: 0.74rem; font-weight: 800; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.04em;">
+                        Live Verified Smart Contract (Ethereum Sepolia Testnet)
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; margin-top: 2px; word-break: break-all;">
+                        SITStudentsHospitalLedger.sol • 0xE37266F644210b73d25b281866533a6E922F9Ea5
+                    </div>
+                </div>
+                <a href="https://sepolia.etherscan.io/address/0xE37266F644210b73d25b281866533a6E922F9Ea5" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+                    ⛓️ Inspect on Sepolia Etherscan &nearr;
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- TECH STACK SUMMARY -->
+    <section class="page-section">
+        <div class="section-header-block">
+            <div>
+                <div class="section-kicker">Software &amp; Cloud Infrastructure</div>
+                <h2 class="section-title">Technology Stack</h2>
+            </div>
+            <p class="section-desc">
+                Production-deployed with persistent cloud backing and zero-downtime automated verification.
+            </p>
+        </div>
+
+        <div class="step-card" style="padding: 1.5rem;">
+            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65;">
+                Built with an end-to-end JavaScript/Node.js backend, Solidity smart contract on Ethereum Sepolia, Firebase Firestore encrypted cloud persistence, automated OCR + Gemini AI clinical summarization (with offline clinical NLP fallback), and dynamic PDF/QR report generation.
+            </p>
+            <div class="proj-stack-pills">
+                <span class="proj-stack-pill">Node.js &amp; Express 5</span>
+                <span class="proj-stack-pill">AES-256-GCM + SHA-256 + scrypt</span>
+                <span class="proj-stack-pill">Solidity 0.8.20 (Ethers.js v6)</span>
+                <span class="proj-stack-pill">Ethereum Sepolia Testnet</span>
+                <span class="proj-stack-pill">Firebase Firestore Vault</span>
+                <span class="proj-stack-pill">Helmet CSP &amp; HSTS</span>
+                <span class="proj-stack-pill">Tesseract.js OCR</span>
+                <span class="proj-stack-pill">Google Gemini AI + Offline NLP</span>
+                <span class="proj-stack-pill">PDFKit &amp; QRCode</span>
+                <span class="proj-stack-pill">Jenkins CI + Node Test Runner</span>
+                <span class="proj-stack-pill">Render Cloud HTTPS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>SIT Hospital &amp; Health Center</h4>
+                <p style="color: #94a3b8; line-height: 1.6;">
+                    Centralized hospital document and diagnostic report management portal with encrypted storage and blockchain integrity verification.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="/">Hospital Home</a></li>
+                    <li><a href="/about.html">About Hospital</a></li>
+                    <li><a href="/departments.html">Departments &amp; Doctors</a></li>
+                    <li><a href="/contact.html">Patient Guide &amp; Helpdesk</a></li>
+                    <li><a href="/reception.html">Reception &amp; Billing Desk</a></li>
+                    <li><a href="/portal">Main Hospital Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Academic Details</h4>
+                <ul>
+                    <li><strong>Institution:</strong> Siddaganga Institute of Technology (SIT), Tumakuru</li>
+                    <li><strong>Department:</strong> Computer Science &amp; Engineering (V Sem B.E.)</li>
+                    <li><strong>Academic Year:</strong> 2026–27 Mini Project</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 SIT Hospital &amp; Health Center. Developed at Dept. of CSE, SIT Tumakuru.</span>
+            <span>AES-256-GCM Encrypted Storage • SHA-256 Document Integrity</span>
+        </div>
+    </footer>
+
+    <script>
+        (function initProjectPageTheme() {
+            const btn = document.getElementById('projThemeBtn');
+            const applyLabel = (isDark) => {
+                if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+            };
+            const saved = localStorage.getItem('sit_hospital_theme') || 'light';
+            if (saved === 'dark') document.body.classList.add('dark-mode');
+            applyLabel(saved === 'dark');
+
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    const isDark = document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('sit_hospital_theme', isDark ? 'dark' : 'light');
+                    applyLabel(isDark);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
