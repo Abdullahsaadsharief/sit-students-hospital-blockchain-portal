@@ -17,28 +17,28 @@ const USERS_MAP = {
         id: 'usr_doc_01',
         name: 'Dr. Sarah Rao',
         role: 'Doctor',
-        desc: 'Cardiology & General Medicine • SIT Students Hospital',
+        desc: 'Cardiology & General Medicine • SIT Hospital',
         avatar: '👨‍⚕️'
     },
     'usr_doc_02': {
         id: 'usr_doc_02',
         name: 'Dr. Rajesh Nair',
         role: 'Doctor',
-        desc: 'Orthopedics & Trauma Wing • SIT Students Hospital',
+        desc: 'Orthopedics & Trauma Wing • SIT Hospital',
         avatar: '👨‍⚕️'
     },
     'usr_doc_03': {
         id: 'usr_doc_03',
         name: 'Dr. Ananya Sen',
         role: 'Doctor',
-        desc: 'Pulmonology & Respiratory Wing • SIT Students Hospital',
+        desc: 'Pulmonology & Respiratory Wing • SIT Hospital',
         avatar: '👩‍⚕️'
     },
     'usr_doc_04': {
         id: 'usr_doc_04',
         name: 'Dr. Vikram Mehta',
         role: 'Doctor',
-        desc: 'Neurology & Spine Wing • SIT Students Hospital',
+        desc: 'Neurology & Spine Wing • SIT Hospital',
         avatar: '👨‍⚕️'
     },
     'usr_lab_01': {
@@ -84,7 +84,7 @@ const USERS_MAP = {
         id: 'usr_adm_01',
         name: 'Hospital IT Admin',
         role: 'Admin',
-        desc: 'SIT Students Hospital Administration & Settings',
+        desc: 'SIT Hospital Administration & Settings',
         avatar: '🛡️'
     }
 };
@@ -123,7 +123,38 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (dateInput) {
         dateInput.value = new Date().toISOString().split('T')[0];
     }
+
+    initEyeToggleControls();
 });
+
+function initEyeToggleControls() {
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-eye-target]');
+        if (!btn) return;
+        const target = document.getElementById(btn.dataset.eyeTarget);
+        if (!target) return;
+        const isHidden = target.classList.toggle('eye-hidden');
+        btn.classList.toggle('active', !isHidden);
+        btn.setAttribute('aria-expanded', String(!isHidden));
+        if (btn.dataset.gridToggle) {
+            const grid = document.getElementById(btn.dataset.gridToggle);
+            if (grid) grid.classList.toggle('demo-collapsed', isHidden);
+        }
+    });
+
+    const loginDemoBtn = document.getElementById('btnToggleLoginDemo');
+    if (loginDemoBtn) {
+        loginDemoBtn.addEventListener('click', () => {
+            if (!serverPublicConfig.demoMode) return;
+            const tabQuick = document.getElementById('tabQuickLogin');
+            const isNowOpen = !loginDemoBtn.classList.contains('active');
+            loginDemoBtn.classList.toggle('active', isNowOpen);
+            loginDemoBtn.setAttribute('aria-expanded', String(isNowOpen));
+            if (tabQuick) tabQuick.style.display = isNowOpen ? 'inline-flex' : 'none';
+            switchLoginMode(isNowOpen ? 'quick' : 'creds');
+        });
+    }
+}
 
 async function loadPublicServerConfig() {
     try {
@@ -134,19 +165,18 @@ async function loadPublicServerConfig() {
             const isDemo = Boolean(data.demoMode);
             const tabQuick = document.getElementById('tabQuickLogin');
             const demoKit = document.getElementById('demoReportsKitCard');
-            const btnTamper = document.getElementById('btnDemoTamperChain');
-            const btnRestore = document.getElementById('btnDemoRestoreChain');
+            const btnLoginDemo = document.getElementById('btnToggleLoginDemo');
+            const btnBlockchainDemo = document.getElementById('btnToggleBlockchainDemo');
+            const blockchainDemoControls = document.getElementById('blockchainDemoControls');
 
-            if (tabQuick) tabQuick.style.display = isDemo ? 'inline-flex' : 'none';
+            // Keep demo tabs and tamper tools hidden by default; expose eye-icon toggles when DEMO_MODE is active
+            if (tabQuick) tabQuick.style.display = 'none';
             if (demoKit) demoKit.style.display = isDemo ? 'block' : 'none';
-            if (btnTamper) btnTamper.style.display = isDemo ? 'inline-flex' : 'none';
-            if (btnRestore) btnRestore.style.display = isDemo ? 'inline-flex' : 'none';
+            if (btnLoginDemo) btnLoginDemo.classList.toggle('eye-hidden', !isDemo);
+            if (btnBlockchainDemo) btnBlockchainDemo.classList.toggle('eye-hidden', !isDemo);
+            if (blockchainDemoControls) blockchainDemoControls.classList.add('eye-hidden');
 
-            if (isDemo) {
-                switchLoginMode('quick');
-            } else {
-                switchLoginMode('creds');
-            }
+            switchLoginMode('creds');
             updateEthereumStatusBanner(data.blockchain);
         }
     } catch (e) {
@@ -810,8 +840,16 @@ function renderReports(reports) {
         let aiBadgeHtml = '';
         if (r.aiHighlights && (r.aiHighlights.keyFindings || r.aiHighlights.diagnosticImpression)) {
             const keyBullets = (r.aiHighlights.keyFindings || []).slice(0, 2);
+            const aiPanelId = `cardAi_${String(r.reportId || '').replace(/[^a-zA-Z0-9_-]/g, '')}`;
             aiBadgeHtml = `
-                <div class="report-ai-box">
+                <div class="ai-insight-toggle-row">
+                    <button type="button" class="eye-toggle-btn eye-compact" data-eye-target="${aiPanelId}" aria-expanded="false" title="Show/Hide AI Clinical Insights">
+                        <svg class="eye-icon-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-icon-closed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        <span>AI Clinical Insights</span>
+                    </button>
+                </div>
+                <div id="${aiPanelId}" class="report-ai-box eye-hidden">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
                         <strong class="report-ai-title">🤖 Clinical Key Findings:</strong>
                         <span style="font-size: 0.68rem; color: var(--accent-cyan); font-weight: 700;">${escapeHtml(r.aiHighlights.aiEngine || 'Clinical Rule Engine')}</span>
@@ -1049,11 +1087,11 @@ function initUploadDropzone() {
 
             const data = await res.json();
 
-            // Objective 2 Demonstration: DUPLICATE REJECTED
+            // SHA-256 Duplicate Gate: DUPLICATE REJECTED
             if (res.status === 409 || data.duplicateDetected) {
-                alert(`⚠️ OBJECTIVE 2 ENFORCED: DUPLICATE MEDICAL REPORT DETECTED!\n\n` +
+                alert(`⚠️ DUPLICATE MEDICAL REPORT DETECTED!\n\n` +
                     `Cryptographic SHA-256 fingerprint:\n${data.fileHash}\n\n` +
-                    `This report is already anchored on the blockchain. Redundant upload was blocked to prevent duplicate records and save storage!`);
+                    `This report is already anchored on the hospital blockchain ledger. Redundant upload was blocked to preserve record integrity.`);
                 loadStats();
                 return;
             }
@@ -1116,7 +1154,7 @@ Signed: Alex Smith, Senior Biochemist`;
     formData.append('title', 'Duplicate Blood Glucose Report');
     formData.append('reportType', 'Pathology / Biochemistry');
     formData.append('testDate', '2026-08-14');
-    formData.append('notes', 'Duplicate upload attempt for panel demo');
+    formData.append('notes', 'Duplicate upload verification check');
 
     try {
         const res = await fetch('/api/reports/upload', {
@@ -1128,10 +1166,10 @@ Signed: Alex Smith, Senior Biochemist`;
         const data = await res.json();
 
         if (res.status === 409 || data.duplicateDetected) {
-            alert(`🛑 OBJECTIVE 2 LIVE VERIFICATION:\n\n` +
-                `STATUS: 409 CONFLICT (Duplicate Detected!)\n` +
+            alert(`🛑 SHA-256 DUPLICATE CHECK VERIFIED:\n\n` +
+                `STATUS: 409 CONFLICT (Duplicate Detected)\n` +
                 `SHA-256 Hash: ${data.fileHash.slice(0, 32)}...\n\n` +
-                `The blockchain detected that this diagnostic document already exists. Redundant upload was successfully prevented!`);
+                `The ledger detected that this diagnostic document is already anchored. Redundant upload was successfully blocked.`);
             loadStats();
         } else {
             alert('Upload response: ' + JSON.stringify(data));
@@ -1386,7 +1424,7 @@ function renderAdminUsersTable(users) {
             const tr = document.createElement('tr');
             const avatar = u.role === 'Doctor' ? '👨‍⚕️' : u.role === 'Lab Staff' ? '🔬' : u.role === 'Receptionist' ? '🗂️' : '🛡️';
             const tagClass = u.role === 'Doctor' ? 'tag-doctor' : u.role === 'Lab Staff' ? 'tag-lab' : 'tag-admin';
-            const deptInfo = u.department || u.laboratory || u.institution || 'SIT Students Hospital';
+            const deptInfo = u.department || u.laboratory || u.institution || 'SIT Hospital';
             const licenseOrNode = u.license || u.nodeId || 'NODE-HOSP-01';
 
             tr.innerHTML = `
@@ -1786,7 +1824,7 @@ async function verifyChainIntegrity() {
 }
 
 async function triggerTamperSimulation() {
-    if (!confirm('Simulate malicious block modification? This will alter Block #1 hash to demonstrate how blockchain catches tampering live for the panel.')) return;
+    if (!confirm('Simulate malicious block modification? This will alter Block #1 hash to test live tamper detection on the ledger.')) return;
 
     try {
         const res = await fetch('/api/blockchain/tamper-demo', {
@@ -1994,7 +2032,14 @@ async function openReportModal(reportId) {
                 const findingsList = (r.aiHighlights.keyFindings || []).map(f => `<li class="report-ai-bullet">${escapeHtml(f)}</li>`).join('');
                 const abnormalList = (r.aiHighlights.abnormalFlags || []).filter(a => !a.toLowerCase().includes('no critical')).map(a => `<li>${escapeHtml(a)}</li>`).join('');
                 bodyHtml += `
-                    <div class="report-ai-box" style="padding: 12px 16px; margin-bottom: 14px;">
+                    <div style="margin-bottom: 12px;">
+                        <button type="button" class="eye-toggle-btn" data-eye-target="modalAiFindingsPanel" aria-expanded="false" title="Show/Hide AI Clinical Key Findings & Guidance">
+                            <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            <span>AI Clinical Findings &amp; Guidance</span>
+                        </button>
+                    </div>
+                    <div id="modalAiFindingsPanel" class="report-ai-box eye-hidden" style="padding: 12px 16px; margin-bottom: 14px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <strong class="report-ai-title" style="font-size: 0.88rem; display: flex; align-items: center; gap: 6px;">
                                 🤖 AI Clinical Key Findings &amp; Highlights
@@ -2401,25 +2446,25 @@ function escapeHtml(str) {
 
 function saveHospitalReceptionSettings() {
     const settings = {
-        hospName: document.getElementById('setHospName')?.value || 'SIT Students Hospital & Health Center',
-        hospAddress: document.getElementById('setHospAddress')?.value || 'B.H. Road, SIT Campus, Tumakuru',
+        hospName: document.getElementById('setHospName')?.value || 'SIT Hospital & Health Center',
+        hospAddress: document.getElementById('setHospAddress')?.value || 'B.H. Road, Tumakuru',
         receptionMode: document.getElementById('setReceptionMode')?.value || 'prepared',
         doctorSharingPolicy: document.getElementById('setDoctorSharingPolicy')?.value || 'all_hospital_doctors',
         labRouting: document.getElementById('setLabRouting')?.value || 'auto_notify',
         savedAt: new Date().toISOString()
     };
     localStorage.setItem('sit_hospital_reception_settings', JSON.stringify(settings));
-    showToast('✓ SIT Students Hospital & Receptionist module settings saved!', 'success');
+    showToast('✓ SIT Hospital & Receptionist module settings saved!', 'success');
 }
 
 function resetHospitalReceptionSettings() {
     localStorage.removeItem('sit_hospital_reception_settings');
-    if (document.getElementById('setHospName')) document.getElementById('setHospName').value = 'SIT Students Hospital & Health Center';
-    if (document.getElementById('setHospAddress')) document.getElementById('setHospAddress').value = 'B.H. Road, SIT Campus, Tumakuru - 572103, Karnataka';
+    if (document.getElementById('setHospName')) document.getElementById('setHospName').value = 'SIT Hospital & Health Center';
+    if (document.getElementById('setHospAddress')) document.getElementById('setHospAddress').value = 'B.H. Road, Tumakuru - 572103, Karnataka';
     if (document.getElementById('setReceptionMode')) document.getElementById('setReceptionMode').value = 'prepared';
     if (document.getElementById('setDoctorSharingPolicy')) document.getElementById('setDoctorSharingPolicy').value = 'all_hospital_doctors';
     if (document.getElementById('setLabRouting')) document.getElementById('setLabRouting').value = 'auto_notify';
-    showToast('🔄 Reset to default SIT Students Hospital configuration.', 'info');
+    showToast('🔄 Reset to default SIT Hospital configuration.', 'info');
 }
 
 // Expose handlers globally on window object for inline onclick handlers
@@ -2814,7 +2859,7 @@ async function viewPrescriptionPdfModal(prescriptionId, btnEl) {
         const downloadBtn = document.getElementById('rxPdfDownloadBtn');
 
         if (badge) badge.textContent = prescriptionId;
-        if (title) title.textContent = `SIT Students Hospital Prescription Slip — ${prescriptionId}`;
+        if (title) title.textContent = `SIT Hospital Prescription Slip — ${prescriptionId}`;
         if (frame) frame.src = currentPrescriptionPdfBlobUrl;
         if (openTabBtn) openTabBtn.href = currentPrescriptionPdfBlobUrl;
         if (downloadBtn) {

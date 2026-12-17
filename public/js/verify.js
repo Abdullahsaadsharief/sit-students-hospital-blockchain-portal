@@ -26,16 +26,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         return token ? { 'Authorization': `Bearer ${token}` } : {};
     }
 
-    // Show DEMO_MODE controls only when server explicitly reports DEMO_MODE=true
+    // Expose eye-toggle buttons (keeping demo chips & tamper actions hidden by default) when DEMO_MODE=true
     try {
         const cfgRes = await fetch('/api/config/public');
         if (cfgRes.ok) {
             const cfg = await cfgRes.json();
             if (cfg.demoMode) {
+                const btnChips = document.getElementById('btnToggleVerifyDemoChips');
+                const btnTamper = document.getElementById('btnToggleVerifyTamperDemo');
                 const chips = document.getElementById('verifyDemoChipsRow');
                 const actions = document.getElementById('verifyDemoActionsSection');
-                if (chips) chips.style.display = 'flex';
-                if (actions) actions.style.display = 'flex';
+                if (btnChips && chips) {
+                    btnChips.classList.remove('eye-hidden');
+                    btnChips.addEventListener('click', () => {
+                        const isHidden = chips.classList.toggle('eye-hidden');
+                        btnChips.classList.toggle('active', !isHidden);
+                        btnChips.setAttribute('aria-expanded', String(!isHidden));
+                    });
+                }
+                if (btnTamper && actions) {
+                    btnTamper.classList.remove('eye-hidden');
+                    btnTamper.addEventListener('click', () => {
+                        const isHidden = actions.classList.toggle('eye-hidden');
+                        btnTamper.classList.toggle('active', !isHidden);
+                        btnTamper.setAttribute('aria-expanded', String(!isHidden));
+                    });
+                }
             }
         }
     } catch (_) {}
@@ -90,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? `${data.patientName} (${data.patientPseudonym || ''})`
                 : 'Protected (Public privacy mode — sign in to view clinical identity)';
             resBlockIndex.textContent = `Block #${bDetails.blockIndex ?? data.blockIndex ?? '-'}`;
-            resNode.textContent = bDetails.institutionNode || 'SIT Students Hospital';
+            resNode.textContent = bDetails.institutionNode || 'SIT Hospital';
             resBlockHash.textContent = bDetails.blockHash || 'Visible to authorized logged-in viewers';
             const ts = bDetails.timestamp || data.anchoredAt;
             resTimestamp.textContent = ts ? new Date(ts).toLocaleString() : 'N/A';

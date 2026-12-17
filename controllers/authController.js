@@ -220,6 +220,7 @@ function login(req, res) {
             accessCodeUsed: true,
             accessCodeUsedAt: new Date().toISOString(),
             accessCodeHash: null,
+            accessCodeEncrypted: null,
             mustChangePassword: true
         });
         const refreshed = db.findUserById(user.id);

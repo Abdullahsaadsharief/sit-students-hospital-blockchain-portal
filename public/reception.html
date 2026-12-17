@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reception &amp; Billing Desk | SIT Students Hospital</title>
+    <title>Reception &amp; Billing Desk | SIT Hospital</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="theme-color" content="#162d4c" />
@@ -158,7 +158,7 @@
         <div class="top-utility-inner">
             <div class="utility-left">
                 <span class="utility-pill">OPD RECEPTION &amp; BILLING DESK</span>
-                <span>SIT Students Hospital • B.H. Road, Tumakuru</span>
+                <span>SIT Hospital • B.H. Road, Tumakuru</span>
             </div>
             <div class="utility-right">
                 <a href="/" class="utility-link">Hospital Home</a>
@@ -174,7 +174,7 @@
             <a href="/" class="brand-identity">
                 <div class="hospital-crest">SIT</div>
                 <div>
-                    <div class="brand-title">SIT Students Hospital — Reception Desk</div>
+                    <div class="brand-title">SIT Hospital — Reception Desk</div>
                     <div class="brand-subtitle">Patient Registration, Bill Number Generation &amp; Doctor Assignment</div>
                 </div>
             </a>
@@ -218,13 +218,20 @@
                             <div class="rec-card-title">🗂️ Receptionist Staff Sign-In</div>
                             <div class="rec-card-sub">Log in with Receptionist credentials to register patients &amp; generate Bill IDs</div>
                         </div>
-                        <span class="dept-pill">OPD Counter 1</span>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button type="button" id="btnToggleRecDemo" class="eye-toggle-btn eye-hidden" data-eye-target="demoQuickReceptionBox" aria-expanded="false" title="Show/Hide Quick Demo Receptionist Sign-In">
+                                <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                <span>Demo</span>
+                            </button>
+                            <span class="dept-pill">OPD Counter 1</span>
+                        </div>
                     </div>
 
-                    <!-- Quick One-Click Receptionist Login (Shown ONLY when DEMO_MODE=true) -->
-                    <div id="demoQuickReceptionBox" style="display: none; background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
+                    <!-- Quick One-Click Receptionist Login (Hidden behind eye toggle by default) -->
+                    <div id="demoQuickReceptionBox" class="eye-hidden" style="background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
                         <div style="font-size: 0.78rem; font-weight: 800; color: var(--navy-primary); text-transform: uppercase; margin-bottom: 0.4rem;">
-                            ⚡ DEMO_MODE Quick Sign-In (Synthetic Receptionist)
+                            ⚡ Quick Sandbox Sign-In (Receptionist)
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
                             <div>
@@ -259,7 +266,14 @@
                             <div class="rec-card-title">🧾 Patient Portal Login (Bill + Access Code)</div>
                             <div class="rec-card-sub">Enter your Bill Number plus your 8-character One-Time Access Code or personal password</div>
                         </div>
-                        <span class="dept-pill">Verified Access</span>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button type="button" id="btnTogglePatDemo" class="eye-toggle-btn eye-hidden" data-eye-target="demoQuickPatientsBox" aria-expanded="false" title="Show/Hide Quick Demo Patient Accounts">
+                                <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                <span>Demo</span>
+                            </button>
+                            <span class="dept-pill">Verified Access</span>
+                        </div>
                     </div>
 
                     <form id="patientBillLoginForm" onsubmit="handlePatientBillLogin(event)">
@@ -295,10 +309,10 @@
                         </button>
                     </form>
 
-                    <!-- Shown ONLY when DEMO_MODE=true for quick presentation walkthroughs -->
-                    <div id="demoQuickPatientsBox" style="display: none; margin-top: 1.15rem; padding-top: 0.9rem; border-top: 1px solid var(--border-color);">
+                    <!-- Hidden behind eye toggle by default when DEMO_MODE=true -->
+                    <div id="demoQuickPatientsBox" class="eye-hidden" style="margin-top: 1.15rem; padding-top: 0.9rem; border-top: 1px solid var(--border-color);">
                         <div style="font-size: 0.78rem; font-weight: 800; color: var(--teal-primary); text-transform: uppercase; margin-bottom: 0.5rem;">
-                            ⚡ DEMO_MODE Quick Sign-In (Synthetic Patients)
+                            ⚡ Quick Sandbox Sign-In (Sample Patients)
                         </div>
                         <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
                             <button type="button" class="chip-btn" onclick="quickDemoPatientLogin('usr_pat_01')">👤 John Doe (BILL-2026-1001)</button>
@@ -318,7 +332,7 @@
             <div class="status-strip">
                 <div>
                     <div style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: #99f6e4; font-weight: 700;">
-                        Active Reception Session • SIT Students Hospital
+                        Active Reception Session • SIT Hospital
                     </div>
                     <div style="font-size: 1.15rem; font-weight: 800;" id="recActiveStaffName">
                         Ms. Priya Nair — OPD Front Desk &amp; Billing Counter 1
@@ -338,7 +352,7 @@
             <div id="newBillSlipBanner" class="bill-slip-box">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <div style="font-size: 0.78rem; font-weight: 800; color: #15803d; text-transform: uppercase;">
+                        <div id="slipBannerTitle" style="font-size: 0.78rem; font-weight: 800; color: #15803d; text-transform: uppercase;">
                             ✓ New Patient Registered &amp; Reception Bill Generated
                         </div>
                         <h3 id="slipPatientName" style="font-size: 1.25rem; color: var(--navy-dark); margin: 0.2rem 0;">
@@ -351,7 +365,7 @@
 
                     <div style="text-align: right;">
                         <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem;">
-                            BILL ID &amp; ONE-TIME 8-CHAR ACCESS CODE (SHOWN ONCE — VALID 72H):
+                            BILL ID &amp; ONE-TIME 8-CHAR ACCESS CODE (PRINTED ON BILL PDF • VALID 72H):
                         </div>
                         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
                             <div id="slipBillNumber" class="bill-code-badge">BILL-2026-1005</div>
@@ -361,15 +375,18 @@
                 </div>
 
                 <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid #bbf7d0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-                    <span style="font-size: 0.83rem; color: #166534;">
-                        Give the patient their <strong>Bill Number</strong> and <strong>8-Character One-Time Access Code</strong> (valid 72h, single-use). They will set a personal password on first sign-in.
+                    <span id="slipBannerNote" style="font-size: 0.83rem; color: #166534;">
+                        Both the <strong>Bill Number</strong> and <strong>8-Character One-Time Access Code</strong> are printed directly on the OPD Bill PDF (valid 72h, single-use).
                     </span>
                     <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
                         <button type="button" id="btnDownloadNewBillPdf" class="btn btn-teal" style="font-size: 0.82rem; padding: 0.45rem 0.95rem;">
-                            📄 Download OPD Bill PDF (Hospital Header)
+                            📄 Download OPD Bill PDF (With Access Code)
+                        </button>
+                        <button type="button" class="btn btn-outline" id="btnCopyAccessCodeOnly" style="font-size: 0.82rem; padding: 0.45rem 0.9rem;">
+                            🔑 Copy Access Code
                         </button>
                         <button type="button" class="btn btn-outline" id="btnCopyNewBill" style="font-size: 0.82rem; padding: 0.45rem 0.9rem;">
-                            📋 Copy Bill + Access Code
+                            📋 Copy Bill + Code
                         </button>
                     </div>
                 </div>
@@ -436,7 +453,7 @@
                         </div>
 
                         <div class="rec-form-group">
-                            <label class="rec-label">Assign Consulting Doctor (SIT Students Hospital) *</label>
+                            <label class="rec-label">Assign Consulting Doctor (SIT Hospital) *</label>
                             <select id="newPatDoctor" class="rec-select">
                                 <option value="Dr. Sarah Rao (Cardiology & General Medicine)">Dr. Sarah Rao — Cardiology &amp; General Medicine (Block A)</option>
                                 <option value="Dr. Rajesh Nair (Orthopedics & Trauma)">Dr. Rajesh Nair — Orthopedics &amp; Trauma (Block B)</option>
@@ -478,7 +495,7 @@
                     <div class="rec-card-header">
                         <div>
                             <div class="rec-card-title">📋 Registered Patients &amp; Active Bill Numbers</div>
-                            <div class="rec-card-sub">Every patient listed below can log in using only their <strong>Bill Number / Reception ID</strong></div>
+                            <div class="rec-card-sub">Every patient signs in using their <strong>Bill Number + One-Time Access Code</strong> (printed on the Bill PDF) or personal password</div>
                         </div>
                         <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;" onclick="loadReceptionDirectory()">
                             🔄 Refresh List
@@ -510,7 +527,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
                             <div>
                                 <div class="rec-card-title" style="font-size: 1.05rem;">📨 Patient Helpdesk Inquiries Inbox (From Patient Guide &amp; Contact Page)</div>
-                                <div class="rec-card-sub">Inquiries submitted by students/patients on <a href="/contact.html" style="color: var(--teal-primary); font-weight: 700;">/contact.html</a> appear here for the Receptionist</div>
+                                <div class="rec-card-sub">Inquiries submitted by patients on <a href="/contact.html" style="color: var(--teal-primary); font-weight: 700;">/contact.html</a> appear here for the Receptionist</div>
                             </div>
                             <button type="button" class="btn btn-outline" style="height: 32px; font-size: 0.76rem; padding: 0 0.75rem;" onclick="loadReceptionInquiries()">
                                 🔄 Refresh Inbox
@@ -521,7 +538,7 @@
                                 <thead>
                                     <tr>
                                         <th>Ticket</th>
-                                        <th>Student / Patient</th>
+                                        <th>Patient / Visitor</th>
                                         <th>Department / Query</th>
                                         <th>Message</th>
                                         <th>Action</th>
@@ -541,11 +558,59 @@
 
     </main>
 
+    <div id="recToast" class="rec-toast" role="status" aria-live="polite"></div>
+
     <script>
         let receptionToken = sessionStorage.getItem('sit_rec_token') || null;
         let receptionUser = null;
         let recDemoMode = false;
         let loadedInquiriesCache = [];
+        let recToastTimer = null;
+
+        function showRecToast(message) {
+            const el = document.getElementById('recToast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.add('show');
+            if (recToastTimer) clearTimeout(recToastTimer);
+            recToastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+        }
+
+        async function copyTextToClipboard(text) {
+            if (!text) return false;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (_) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                const ok = document.execCommand('copy');
+                ta.remove();
+                return ok;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-eye-target]');
+            if (!btn) return;
+            const target = document.getElementById(btn.dataset.eyeTarget);
+            if (!target) return;
+            const isHidden = target.classList.toggle('eye-hidden');
+            btn.classList.toggle('active', !isHidden);
+            btn.setAttribute('aria-expanded', String(!isHidden));
+        });
 
         (function initRecTheme() {
             const saved = localStorage.getItem('sit_hospital_theme') || 'light';
@@ -571,10 +636,10 @@
                 if (cfgRes.ok) {
                     const cfg = await cfgRes.json();
                     recDemoMode = Boolean(cfg.demoMode);
-                    const demoBox = document.getElementById('demoQuickReceptionBox');
-                    const demoPatBox = document.getElementById('demoQuickPatientsBox');
-                    if (demoBox) demoBox.style.display = recDemoMode ? 'block' : 'none';
-                    if (demoPatBox) demoPatBox.style.display = recDemoMode ? 'block' : 'none';
+                    const btnRecDemo = document.getElementById('btnToggleRecDemo');
+                    const btnPatDemo = document.getElementById('btnTogglePatDemo');
+                    if (btnRecDemo) btnRecDemo.classList.toggle('eye-hidden', !recDemoMode);
+                    if (btnPatDemo) btnPatDemo.classList.toggle('eye-hidden', !recDemoMode);
                 }
             } catch (_) {}
 
@@ -760,7 +825,59 @@
                     alert(data.message || 'Failed to reset access code.');
                     return;
                 }
-                alert(`✓ New One-Time Access Code Issued (Shown Once, Valid 72h)\n\nPatient: ${patientName}\nBill Number: ${data.billNumber}\nOne-Time Access Code: ${data.oneTimeAccessCode}`);
+
+                const newCode = data.oneTimeAccessCode || '';
+                const billNo = data.billNumber || patientId;
+                const copied = await copyTextToClipboard(newCode);
+
+                // Populate and reveal the slip banner so staff can download the updated Bill PDF immediately
+                const slip = document.getElementById('newBillSlipBanner');
+                const bannerTitle = document.getElementById('slipBannerTitle');
+                const bannerNote = document.getElementById('slipBannerNote');
+                if (bannerTitle) {
+                    bannerTitle.textContent = copied
+                        ? '✓ Access Code Reset — Copied Automatically to Clipboard!'
+                        : '✓ New One-Time Access Code Issued (Valid 72h)';
+                }
+                document.getElementById('slipPatientName').textContent = patientName;
+                document.getElementById('slipPatientMeta').textContent = `Bill Number: ${billNo} • Previous patient sessions revoked • Updated code is ready on OPD Bill PDF`;
+                document.getElementById('slipBillNumber').textContent = billNo;
+                document.getElementById('slipAccessCode').textContent = `CODE: ${newCode}`;
+                if (bannerNote) {
+                    bannerNote.textContent = copied
+                        ? `Access code ${newCode} has been copied to your clipboard and is now printed on the downloadable OPD Bill PDF.`
+                        : `New 8-character access code ${newCode} is valid for 72h (single-use) and printed on the downloadable OPD Bill PDF.`;
+                }
+
+                const pdfBtn = document.getElementById('btnDownloadNewBillPdf');
+                if (pdfBtn) pdfBtn.onclick = () => downloadPatientBillPdf(data.patientId || patientId, billNo);
+
+                const copyCodeBtn = document.getElementById('btnCopyAccessCodeOnly');
+                if (copyCodeBtn) {
+                    copyCodeBtn.onclick = async () => {
+                        await copyTextToClipboard(newCode);
+                        showRecToast(`✓ Access Code ${newCode} copied to clipboard!`);
+                    };
+                }
+
+                const copyBothBtn = document.getElementById('btnCopyNewBill');
+                if (copyBothBtn) {
+                    copyBothBtn.onclick = async () => {
+                        await copyTextToClipboard(`Bill Number: ${billNo} | One-Time Access Code: ${newCode}`);
+                        showRecToast(`✓ Copied Bill ${billNo} & Code ${newCode} to clipboard!`);
+                    };
+                }
+
+                if (slip) {
+                    slip.classList.add('active');
+                    slip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                showRecToast(
+                    copied
+                        ? `✓ New Access Code ${newCode} copied to clipboard! (${patientName})`
+                        : `✓ New Access Code issued for ${patientName}: ${newCode}`
+                );
             } catch (err) {
                 alert('Reset error: ' + err.message);
             }
@@ -805,24 +922,48 @@
 
                 const pat = data.patient;
                 const accessCode = data.oneTimeAccessCode || 'N/A';
+                const copied = accessCode !== 'N/A' ? await copyTextToClipboard(accessCode) : false;
                 const slip = document.getElementById('newBillSlipBanner');
+                const bannerTitle = document.getElementById('slipBannerTitle');
+                const bannerNote = document.getElementById('slipBannerNote');
+                if (bannerTitle) {
+                    bannerTitle.textContent = copied
+                        ? '✓ New Patient Registered — Access Code Copied to Clipboard!'
+                        : '✓ New Patient Registered & Reception Bill Generated';
+                }
                 document.getElementById('slipPatientName').textContent = `${pat.name} (${pat.age ?? '-'}Y / ${pat.gender || '-'})`;
                 document.getElementById('slipPatientMeta').textContent = `UHID: ${pat.patientId} • Assigned to: ${pat.assignedDoctor} • Bill: ${pat.billAmount}`;
                 document.getElementById('slipBillNumber').textContent = pat.billNumber;
                 document.getElementById('slipAccessCode').textContent = `CODE: ${accessCode}`;
+                if (bannerNote) {
+                    bannerNote.textContent = `Both the Bill Number (${pat.billNumber}) and One-Time Access Code (${accessCode}) are printed directly on the OPD Bill PDF.`;
+                }
 
                 const pdfBtn = document.getElementById('btnDownloadNewBillPdf');
                 if (pdfBtn) {
                     pdfBtn.onclick = () => downloadPatientBillPdf(pat.id, pat.billNumber);
                 }
 
-                document.getElementById('btnCopyNewBill').onclick = () => {
-                    navigator.clipboard.writeText(`Bill Number: ${pat.billNumber} | One-Time Access Code: ${accessCode}`);
-                    alert(`Copied Patient Credentials:\nBill Number: ${pat.billNumber}\nOne-Time Access Code: ${accessCode}`);
+                const copyCodeBtn = document.getElementById('btnCopyAccessCodeOnly');
+                if (copyCodeBtn) {
+                    copyCodeBtn.onclick = async () => {
+                        await copyTextToClipboard(accessCode);
+                        showRecToast(`✓ Access Code ${accessCode} copied to clipboard!`);
+                    };
+                }
+
+                document.getElementById('btnCopyNewBill').onclick = async () => {
+                    await copyTextToClipboard(`Bill Number: ${pat.billNumber} | One-Time Access Code: ${accessCode}`);
+                    showRecToast(`✓ Copied Bill ${pat.billNumber} & Access Code ${accessCode}!`);
                 };
 
                 slip.classList.add('active');
                 document.getElementById('newPatName').value = '';
+                showRecToast(
+                    copied
+                        ? `✓ Registered ${pat.name} — Access Code ${accessCode} copied to clipboard!`
+                        : `✓ Registered ${pat.name} (Bill: ${pat.billNumber})`
+                );
                 await loadReceptionDirectory();
             } catch (err) {
                 alert('Error registering patient: ' + err.message);

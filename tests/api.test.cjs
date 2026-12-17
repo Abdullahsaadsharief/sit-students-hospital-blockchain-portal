@@ -5,7 +5,30 @@ const os = require('node:os');
 const path = require('node:path');
 const net = require('node:net');
 const crypto = require('node:crypto');
+const zlib = require('node:zlib');
 const { spawn, spawnSync } = require('node:child_process');
+
+function extractPdfStreamText(pdfBuffer) {
+    const raw = pdfBuffer.toString('latin1');
+    const chunks = [raw];
+    const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+    let match;
+    while ((match = streamRegex.exec(raw)) !== null) {
+        const streamBytes = Buffer.from(match[1], 'latin1');
+        try {
+            const inflated = zlib.inflateSync(streamBytes).toString('latin1');
+            chunks.push(inflated);
+            // PDFKit encodes text runs in Courier/Helvetica as hex strings <...>
+            const hexMatches = inflated.match(/<([0-9a-fA-F]{4,})>/g) || [];
+            for (const hm of hexMatches) {
+                chunks.push(Buffer.from(hm.slice(1, -1), 'hex').toString('latin1'));
+            }
+        } catch (_) {
+            // Non-flate stream (e.g. embedded PNG image)
+        }
+    }
+    return chunks.join('\n');
+}
 
 const PROJECT_DIR = path.resolve(__dirname, '..');
 const SOURCE_DATA_DIR = path.join(PROJECT_DIR, 'data');
@@ -497,11 +520,22 @@ describe('Hardened Auth, RBAC, Crypto, Clinical Integrity & Blockchain Suite', (
         assert.equal(reg.body.patient.password, undefined);
         assert.equal(reg.body.patient.passwordHash, undefined);
         assert.equal(reg.body.patient.accessCodeHash, undefined);
+        assert.equal(reg.body.patient.accessCodeEncrypted, undefined);
         assert.equal(reg.body.oneTimeAccessCode.length, 8);
 
         const billNumber = reg.body.patient.billNumber;
         const accessCode = reg.body.oneTimeAccessCode;
         const patientId = reg.body.patient.id;
+
+        // 2b. OPD Bill PDF prints the actual 8-char One-Time Access Code directly while unused
+        const billPdfBeforeRes = await fetch(`${srv.baseUrl}/api/reception/patients/${encodeURIComponent(patientId)}/bill-pdf`, {
+            headers: { authorization: `Bearer ${adminTok}` }
+        });
+        assert.equal(billPdfBeforeRes.status, 200);
+        const billPdfBeforeBuf = Buffer.from(await billPdfBeforeRes.arrayBuffer());
+        assert.equal(billPdfBeforeBuf.subarray(0, 5).toString('ascii'), '%PDF-');
+        const billTextBefore = extractPdfStreamText(billPdfBeforeBuf);
+        assert.match(billTextBefore, new RegExp(`ACCESS CODE:\\s*${accessCode}`));
 
         // 3. Bill number alone MUST fail (401)
         const billOnly = await srv.requestJson('/api/auth/login', {
@@ -528,6 +562,15 @@ describe('Hardened Auth, RBAC, Crypto, Clinical Integrity & Blockchain Suite', (
             body: JSON.stringify({ billNumber, accessCode })
         });
         assert.equal(replay.response.status, 401);
+
+        // 5b. Once redeemed, OPD Bill PDF no longer prints the burned access code
+        const billPdfUsedRes = await fetch(`${srv.baseUrl}/api/reception/patients/${encodeURIComponent(patientId)}/bill-pdf`, {
+            headers: { authorization: `Bearer ${adminTok}` }
+        });
+        assert.equal(billPdfUsedRes.status, 200);
+        const billTextUsed = extractPdfStreamText(Buffer.from(await billPdfUsedRes.arrayBuffer()));
+        assert.equal(billTextUsed.includes(accessCode), false, 'Redeemed access code must be wiped and never reprinted');
+        assert.match(billTextUsed, /PORTAL ACTIVE/);
 
         // 6. Clinical API blocked with 403 PASSWORD_CHANGE_REQUIRED until password is set
         const blocked = await srv.requestJson('/api/reports', {
@@ -557,13 +600,20 @@ describe('Hardened Auth, RBAC, Crypto, Clinical Integrity & Blockchain Suite', (
         });
         assert.equal(unlocked.response.status, 200);
 
-        // 8. Reset access code revokes patient's active session immediately
+        // 8. Reset access code revokes patient's active session immediately and prints new code on Bill PDF
         const resetRes = await srv.requestJson(`/api/reception/patients/${encodeURIComponent(patientId)}/reset-access-code`, {
             method: 'POST',
             headers: { authorization: `Bearer ${adminTok}` }
         });
         assert.equal(resetRes.response.status, 200);
         assert.equal(resetRes.body.oneTimeAccessCode.length, 8);
+
+        const billPdfAfterResetRes = await fetch(`${srv.baseUrl}/api/reception/patients/${encodeURIComponent(patientId)}/bill-pdf`, {
+            headers: { authorization: `Bearer ${adminTok}` }
+        });
+        assert.equal(billPdfAfterResetRes.status, 200);
+        const billTextAfterReset = extractPdfStreamText(Buffer.from(await billPdfAfterResetRes.arrayBuffer()));
+        assert.match(billTextAfterReset, new RegExp(`ACCESS CODE:\\s*${resetRes.body.oneTimeAccessCode}`));
 
         const revokedAfterReset = await srv.requestJson('/api/reports', {
             headers: { authorization: `Bearer ${freshToken}` }

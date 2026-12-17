@@ -25,7 +25,7 @@ async function generateMedicalReportPDF(report, hostUrl = 'http://localhost:3000
                 margin: 35,
                 info: {
                     Title: report.title || 'Diagnostic Report',
-                    Author: 'SIT Students Hospital & Health Center',
+                    Author: 'SIT Hospital & Health Center',
                     Subject: `Diagnostic Report ${report.reportId}`,
                     Keywords: (report.keywords || []).join(', ')
                 }
@@ -47,11 +47,11 @@ async function generateMedicalReportPDF(report, hostUrl = 'http://localhost:3000
             doc.rect(35, 30, 525, 68).stroke('#cbd5e1');
 
             doc.fillColor(accentBlue).fontSize(15).font('Helvetica-Bold')
-                .text('SIT STUDENTS HOSPITAL & HEALTH CENTER', 48, 40);
+                .text('SIT HOSPITAL & HEALTH CENTER', 48, 40);
             doc.fillColor(textDark).fontSize(8.5).font('Helvetica-Bold')
                 .text('CENTRAL DEPARTMENT OF LABORATORY MEDICINE & DIAGNOSTIC PATHOLOGY', 48, 58);
             doc.fillColor(textMuted).fontSize(7.5).font('Helvetica')
-                .text(`B.H. Road, SIT Campus, Tumakuru - 572103 • Dept Node: ${report.nodeId || 'NODE-LAB-01'}`, 48, 70)
+                .text(`B.H. Road, Tumakuru - 572103 • Dept Node: ${report.nodeId || 'NODE-LAB-01'}`, 48, 70)
                 .text('Hospital Electronic Medical Record • SHA-256 Cryptographic Fingerprint Document', 48, 81);
 
             // Report ID Badge (honest status: never falsely claims verified before anchoring)
@@ -253,7 +253,7 @@ async function generateMedicalReportPDF(report, hostUrl = 'http://localhost:3000
 
             const bottomY = 638;
             doc.fillColor(textMuted).fontSize(7).font('Helvetica')
-                .text('CONFIDENTIAL MEDICAL RECORD • SIT Students Hospital, Tumakuru • Tamper-Evident Document System', 35, bottomY, { width: 525, align: 'center' });
+                .text('CONFIDENTIAL MEDICAL RECORD • SIT Hospital & Health Center, Tumakuru • Tamper-Evident Document System', 35, bottomY, { width: 525, align: 'center' });
 
             doc.end();
         } catch (err) {
@@ -276,12 +276,13 @@ function sanitizePdfText(value, fallback = 'Not recorded') {
 }
 
 /**
- * Generates an official SIT Students Hospital OPD Registration & Billing Receipt PDF.
- * Prints the 8-character One-Time Access Code if provided during registration/reset.
+ * Generates an official SIT Hospital OPD Registration & Billing Receipt PDF.
+ * Prints the 8-character One-Time Access Code directly on the bill when active/unused.
  */
-async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:3000', oneTimeAccessCode = null) {
+async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:3000', oneTimeAccessCode = null, options = {}) {
     const billNo = sanitizePdfText(patient.billNumber || patient.receptionId, 'Not recorded');
     const billAmountText = sanitizePdfText(patient.billAmount, 'Rs. 350');
+    const accessCodeStatus = options.accessCodeStatus || (oneTimeAccessCode ? 'ACTIVE' : 'UNAVAILABLE');
     const portalUrl = `${hostUrl}/portal`;
     const qrBuffer = await QRCode.toBuffer(portalUrl, {
         errorCorrectionLevel: 'M',
@@ -297,7 +298,7 @@ async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:300
                 margin: 40,
                 info: {
                     Title: `OPD Bill Receipt - ${billNo}`,
-                    Author: 'SIT Students Hospital & Health Center'
+                    Author: 'SIT Hospital & Health Center'
                 }
             });
 
@@ -314,11 +315,11 @@ async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:300
             doc.rect(40, 35, 515, 72).fillAndStroke('#f8fafc', '#cbd5e1');
 
             doc.fillColor(navy).fontSize(16).font('Helvetica-Bold')
-                .text('SIT STUDENTS HOSPITAL & HEALTH CENTER', 52, 46);
+                .text('SIT HOSPITAL & HEALTH CENTER', 52, 46);
             doc.fillColor(teal).fontSize(9).font('Helvetica-Bold')
                 .text('OUTPATIENT DEPARTMENT (OPD) REGISTRATION & BILLING RECEIPT', 52, 66);
             doc.fillColor(muted).fontSize(8).font('Helvetica')
-                .text('B.H. Road, Siddaganga Institute of Technology Campus, Tumakuru - 572103 * Front Desk Counter 1', 52, 81);
+                .text('B.H. Road, Tumakuru - 572103, Karnataka * Front Desk Counter 1', 52, 81);
 
             doc.rect(405, 45, 138, 26).fill(navy);
             doc.fillColor('#ffffff').fontSize(9.5).font('Helvetica-Bold')
@@ -361,7 +362,7 @@ async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:300
             doc.rect(40, tblY + 22, 515, 26).fillAndStroke('#f8fafc', '#cbd5e1');
             doc.fillColor(dark).fontSize(8.5).font('Helvetica').text('01', 52, tblY + 31);
             doc.font('Helvetica-Bold').text(sanitizePdfText(patient.visitReason, 'OPD Clinical Consultation & Diagnostic Registration'), 90, tblY + 31, { width: 245, height: 12, ellipsis: true });
-            doc.font('Helvetica').text('SIT Students Hospital OPD', 345, tblY + 31);
+            doc.font('Helvetica').text('SIT Hospital OPD', 345, tblY + 31);
             doc.font('Helvetica-Bold').text(billAmountText, 485, tblY + 31, { width: 65 });
 
             doc.rect(40, tblY + 48, 515, 24).fillAndStroke('#f0fdf4', '#bbf7d0');
@@ -377,21 +378,31 @@ async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:300
             doc.fillColor(navy).fontSize(10).font('Helvetica-Bold')
                 .text('SECURE PATIENT PORTAL ACCESS (TWO-FACTOR REGISTRATION)', 158, loginY + 14);
             doc.fillColor(dark).fontSize(8.5).font('Helvetica')
-                .text('1. Open the SIT Students Hospital Portal (/portal).', 158, loginY + 32)
-                .text('2. Select "Patient Login" and enter your Bill Number + 8-Char Access Code (or your password).', 158, loginY + 47)
-                .text('3. On first sign-in, you will be prompted to set a private personal password.', 158, loginY + 62);
+                .text('1. Open the SIT Hospital Portal (/portal) or scan the QR code on the left.', 158, loginY + 32)
+                .text('2. Select "Patient Login" and enter the Bill Number & 8-Char Access Code printed below.', 158, loginY + 47)
+                .text('3. On first sign-in, set your private personal password (the one-time code expires on use).', 158, loginY + 62);
 
             doc.rect(158, loginY + 80, 175, 26).fillAndStroke('#ffffff', teal);
-            doc.fillColor(navy).fontSize(9.5).font('Courier-Bold')
-                .text(`BILL ID: ${billNo}`, 166, loginY + 88);
+            doc.fillColor(navy).fontSize(9.2).font('Courier-Bold')
+                .text(`BILL ID: ${billNo}`, 162, loginY + 88, { width: 167, align: 'center', lineBreak: false });
 
-            doc.rect(343, loginY + 80, 200, 26).fillAndStroke('#fffbeb', '#f59e0b');
-            doc.fillColor('#92400e').fontSize(9).font('Courier-Bold')
-                .text(
-                    oneTimeAccessCode ? `ACCESS CODE: ${oneTimeAccessCode}` : 'ACCESS CODE: Issued at Desk',
-                    351,
-                    loginY + 88
-                );
+            if (oneTimeAccessCode) {
+                doc.rect(343, loginY + 80, 200, 26).fillAndStroke('#fffbeb', '#f59e0b');
+                doc.fillColor('#92400e').fontSize(9.5).font('Courier-Bold')
+                    .text(`ACCESS CODE: ${oneTimeAccessCode}`, 347, loginY + 88, { width: 192, align: 'center', lineBreak: false });
+            } else if (accessCodeStatus === 'ALREADY_ACTIVATED') {
+                doc.rect(343, loginY + 80, 200, 26).fillAndStroke('#f0fdf4', '#16a34a');
+                doc.fillColor('#166534').fontSize(8.5).font('Courier-Bold')
+                    .text('PORTAL ACTIVE (Use Password)', 347, loginY + 89, { width: 192, align: 'center', lineBreak: false });
+            } else if (accessCodeStatus === 'EXPIRED') {
+                doc.rect(343, loginY + 80, 200, 26).fillAndStroke('#fef2f2', '#dc2626');
+                doc.fillColor('#991b1b').fontSize(8.5).font('Courier-Bold')
+                    .text('CODE EXPIRED (Reset at Desk)', 347, loginY + 89, { width: 192, align: 'center', lineBreak: false });
+            } else {
+                doc.rect(343, loginY + 80, 200, 26).fillAndStroke('#fffbeb', '#f59e0b');
+                doc.fillColor('#92400e').fontSize(8.5).font('Courier-Bold')
+                    .text('RESET AT RECEPTION DESK', 347, loginY + 89, { width: 192, align: 'center', lineBreak: false });
+            }
 
             doc.fillColor(muted).fontSize(7.5).font('Helvetica')
                 .text(`Issued By: ${sanitizePdfText(patient.registeredBy, 'SIT Hospital Reception Desk')} | Valid 72h for first-time activation`, 40, 470, { width: 515, align: 'center', lineBreak: false });
@@ -404,7 +415,7 @@ async function generateReceptionBillPDF(patient, hostUrl = 'http://localhost:300
 }
 
 /**
- * Generates an official SIT Students Hospital Doctor OPD Checkup & Medicine Prescription PDF.
+ * Generates an official SIT Hospital Doctor OPD Checkup & Medicine Prescription PDF.
  * Dynamically calculates section heights so long clinical notes never overlap, and never fabricates
  * default medicines, UHIDs, or vitals (F-06).
  */
@@ -416,7 +427,7 @@ async function generateDoctorPrescriptionPDF(rx) {
                 margin: 40,
                 info: {
                     Title: `OPD Prescription - ${sanitizePdfText(rx.prescriptionId, 'RX')}`,
-                    Author: sanitizePdfText(rx.doctorName, 'SIT Students Hospital Doctor')
+                    Author: sanitizePdfText(rx.doctorName, 'SIT Hospital Doctor')
                 }
             });
 
@@ -442,11 +453,11 @@ async function generateDoctorPrescriptionPDF(rx) {
             // 1. Hospital Header Banner
             doc.rect(40, 35, 515, 74).fillAndStroke('#f8fafc', '#cbd5e1');
             doc.fillColor(navy).fontSize(15.5).font('Helvetica-Bold')
-                .text('SIT STUDENTS HOSPITAL & HEALTH CENTER', 52, 45, { width: 355 });
+                .text('SIT HOSPITAL & HEALTH CENTER', 52, 45, { width: 355 });
             doc.fillColor(teal).fontSize(8.8).font('Helvetica-Bold')
                 .text(`CLINICAL CHECKUP & MEDICINE PRESCRIPTION SLIP - ${sanitizePdfText(rx.department, 'CLINICAL DEPARTMENT').toUpperCase()}`, 52, 65, { width: 355 });
             doc.fillColor(muted).fontSize(7.8).font('Helvetica')
-                .text(`Attending Consultant: ${sanitizePdfText(rx.doctorName)} | B.H. Road, SIT Campus, Tumakuru - 572103`, 52, 86, { width: 490 });
+                .text(`Attending Consultant: ${sanitizePdfText(rx.doctorName)} | B.H. Road, Tumakuru - 572103`, 52, 86, { width: 490 });
 
             doc.rect(415, 45, 128, 24).fill(teal);
             doc.fillColor('#ffffff').fontSize(9).font('Helvetica-Bold')
@@ -567,14 +578,14 @@ async function generateDoctorPrescriptionPDF(rx) {
             doc.fillColor(dark).fontSize(9).font('Helvetica-Bold')
                 .text(`Signed Electronically by: ${sanitizePdfText(rx.doctorName, 'Attending Physician')}`, 280, signY, { width: 275, align: 'right' });
             doc.fillColor(muted).fontSize(8).font('Helvetica')
-                .text(`${sanitizePdfText(rx.department, 'SIT Students Hospital')} | Tumakuru`, 280, signY + 14, { width: 275, align: 'right' });
+                .text(`${sanitizePdfText(rx.department, 'SIT Hospital')} | Tumakuru`, 280, signY + 14, { width: 275, align: 'right' });
 
             // Footer without triggering a blank trailing page
             const savedBottomMargin = doc.page.margins.bottom;
             doc.page.margins.bottom = 0;
             doc.fillColor(muted).fontSize(7.2).font('Helvetica')
                 .text(
-                    'CONFIDENTIAL OPD PRESCRIPTION SLIP | SIT Students Hospital & Health Center, Tumakuru',
+                    'CONFIDENTIAL OPD PRESCRIPTION SLIP | SIT Hospital & Health Center, Tumakuru',
                     40,
                     805,
                     { width: 515, align: 'center', lineBreak: false }

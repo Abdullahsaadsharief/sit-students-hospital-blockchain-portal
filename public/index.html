@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIT Students Hospital | Centralized Medical Document & Lab Record Portal</title>
+    <title>SIT Hospital | Centralized Medical Document &amp; Lab Record Portal</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
     <meta name="theme-color" content="#162d4c">
@@ -20,10 +20,10 @@
     <section id="loginScreen" class="login-screen-wrapper">
         <div class="login-card">
             <div class="login-brand-header">
-                <a href="/" title="Go to SIT Students Hospital Homepage"
+                <a href="/" title="Go to SIT Hospital Homepage"
                     style="text-decoration: none; color: inherit; display: inline-block; cursor: pointer;">
                     <div class="login-brand-icon">🏥</div>
-                    <h1 class="login-brand-title">SIT Students Hospital Portal</h1>
+                    <h1 class="login-brand-title">SIT Hospital Portal</h1>
                 </a>
                 <p class="login-brand-subtitle">
                     Single-Hospital Medical Document &amp; Diagnostic Management System • Multi-Doctor &amp; Lab Access
@@ -37,11 +37,17 @@
                     </a>
                     <a href="/" class="btn btn-secondary"
                         style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; padding: 5px 14px; text-decoration: none; font-weight: 600;">
-                        🏠 Back to SIT Students Hospital Website
+                        🏠 Back to SIT Hospital Website
                     </a>
                     <button type="button" class="btn btn-secondary" onclick="togglePortalTheme()"
                         style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; padding: 5px 14px; font-weight: 700;">
                         <span class="theme-toggle-label">🌙 Dark Mode</span>
+                    </button>
+                    <button type="button" id="btnToggleLoginDemo" class="eye-toggle-btn eye-hidden"
+                        aria-expanded="false" title="Show/Hide Quick Demo Accounts">
+                        <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        <span>Demo Access</span>
                     </button>
                 </div>
             </div>
@@ -70,7 +76,7 @@
                 <div class="alert-box alert-info" style="margin-bottom: 1rem;">
                     <span>🧪</span>
                     <div>
-                        <strong>Academic DEMO_MODE Active:</strong> One-click synthetic demo accounts are enabled for presentation purposes only. No real patient data should be entered in DEMO_MODE.
+                        <strong>Sandbox Demo Mode:</strong> One-click synthetic demo accounts for rapid walkthrough testing. No real patient PII should be entered in sandbox mode.
                     </div>
                 </div>
                 <div class="role-cards-grid">
@@ -85,7 +91,7 @@
                                 </div>
                             </div>
                             <div class="role-card-desc">
-                                Cardiology &amp; General Medicine • SIT Students Hospital
+                                Cardiology &amp; General Medicine • SIT Hospital
                             </div>
                         </div>
                         <div>
@@ -151,7 +157,7 @@
                                 </div>
                             </div>
                             <div class="role-card-desc">
-                                SIT Students Hospital Administration &amp; Audit
+                                SIT Hospital Administration &amp; Audit
                             </div>
                         </div>
                         <div>
@@ -234,7 +240,7 @@
                         </div>
                         <button type="submit" id="loginSubmitBtn" class="btn btn-primary"
                             style="width: 100%; padding: 12px; margin-top: 0.5rem;">
-                            🔒 Sign In to SIT Students Hospital Portal
+                            🔒 Sign In to SIT Hospital Portal
                         </button>
                     </form>
                 </div>
@@ -267,8 +273,15 @@
                 </div>
             </div>
 
-            <!-- Role Access & Security Matrix -->
-            <div class="role-permission-matrix">
+            <!-- Role Access & Security Matrix (Hidden behind eye toggle by default) -->
+            <div style="margin-top: 1.25rem; display: flex; justify-content: center;">
+                <button type="button" class="eye-toggle-btn" data-eye-target="rbacMatrixBox" aria-expanded="false" title="Show/Hide Role-Based Access Control Policy">
+                    <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    <span>RBAC Security Policy</span>
+                </button>
+            </div>
+            <div id="rbacMatrixBox" class="role-permission-matrix eye-hidden">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                     <span
                         style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase;">
@@ -310,7 +323,7 @@
                 <a href="/" class="brand-wrapper">
                     <div class="brand-icon" style="font-weight: 800; font-size: 0.95rem;">SIT</div>
                     <div class="brand-text">
-                        <h1>SIT Students Hospital</h1>
+                        <h1>SIT Hospital</h1>
                         <p>Centralized Hospital Document &amp; Diagnostic Management Portal</p>
                     </div>
                 </a>
@@ -324,7 +337,7 @@
                     </a>
                     <a href="/" class="btn"
                         style="display: flex; align-items: center; gap: 6px; font-size: 0.78rem; padding: 6px 14px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; text-decoration: none; border-radius: var(--radius-sm); font-weight: 600;"
-                        title="Return to SIT Students Hospital Website">
+                        title="Return to SIT Hospital Website">
                         🏠 Hospital Website
                     </a>
 
@@ -403,7 +416,7 @@
                     <div id="userAvatar" class="user-avatar">👨‍⚕️</div>
                     <div class="user-info">
                         <h2 id="userNameDisplay">Dr. Sarah Rao</h2>
-                        <p id="userRoleDisplay">Department of Cardiology &amp; General Medicine • SIT Students Hospital</p>
+                        <p id="userRoleDisplay">Department of Cardiology &amp; General Medicine • SIT Hospital</p>
                     </div>
                 </div>
 
@@ -463,7 +476,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <div style="font-size: 0.75rem; font-weight: 800; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.04em;">
-                                📂 Active Patient File Open (SIT Students Hospital)
+                                📂 Active Patient File Open (SIT Hospital)
                             </div>
                             <h3 id="activePatBannerName" style="font-size: 1.25rem; margin: 0.15rem 0;">Patient Name</h3>
                             <div id="activePatBannerMeta" style="font-size: 0.85rem; color: var(--text-secondary);">
@@ -487,7 +500,7 @@
                         <div>
                             <h3 class="card-title" id="reportsArchiveTitle">Diagnostic Reports Archive</h3>
                             <p class="card-subtitle">Searchable via Smart OCR Keyword Indexing without exposing raw
-                                files (Feature 7.3)</p>
+                                encrypted files</p>
                         </div>
                         <button class="btn btn-secondary" onclick="loadReports()">🔄 Refresh</button>
                     </div>
@@ -498,7 +511,7 @@
                         <div>
                             <div class="patient-scoped-title">Verified Patient Portal — Personal Medical File</div>
                             <div class="patient-scoped-desc">
-                                You are viewing your official diagnostic reports and doctor prescriptions issued at <strong>SIT Students Hospital</strong>. All files are encrypted with AES-256 and verified against our hospital ledger.
+                                You are viewing your official diagnostic reports and doctor prescriptions issued at <strong>SIT Hospital</strong>. All files are encrypted with AES-256-GCM and verified against our hospital ledger.
                             </div>
                         </div>
                     </div>
@@ -636,7 +649,7 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                         <div class="card-header">
                             <div>
                                 <h3 class="card-title">📋 OPD Checkup &amp; Medicine Prescription Slips</h3>
-                                <p class="card-subtitle">Download official SIT Students Hospital checkup &amp; medicine slips as PDF</p>
+                                <p class="card-subtitle">Download official SIT Hospital checkup &amp; medicine slips as PDF</p>
                             </div>
                             <button type="button" class="btn btn-secondary" onclick="loadPrescriptions()">🔄 Refresh</button>
                         </div>
@@ -656,30 +669,34 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                     <div class="card-header">
                         <div>
                             <h3 class="card-title">Patient Diagnostic History Timeline</h3>
-                            <p class="card-subtitle">Chronological progression of tests to prevent repeated scans &
-                                fragmented care (Objectives 1 & 3)</p>
+                            <p class="card-subtitle">Chronological progression of tests to prevent repeated scans &amp;
+                                fragmented care</p>
                         </div>
 
-                        <div id="timelinePatientSelectorWrapper"
-                            style="display: flex; gap: 0.75rem; align-items: center;">
-                            <label style="font-size: 0.82rem; color: var(--text-secondary);">Select Patient:</label>
-                            <select id="timelinePatientSelect" class="form-control"
-                                style="width: auto; padding: 6px 12px;" onchange="loadTimeline()">
-                                <option value="usr_pat_01">John Doe (PT-9901)</option>
-                                <option value="usr_pat_02">Meera Patel (PT-9902)</option>
-                                <option value="usr_pat_03">Robert Chen (PT-9903)</option>
-                                <option value="usr_pat_04">Ayesha Khan (PT-9904)</option>
-                            </select>
+                        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                            <button type="button" class="eye-toggle-btn" data-eye-target="timelineBenefitBox" aria-expanded="false" title="Show/Hide Clinical Workflow Note">
+                                <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                <span>Clinical Note</span>
+                            </button>
+                            <div id="timelinePatientSelectorWrapper"
+                                style="display: flex; gap: 0.75rem; align-items: center;">
+                                <label style="font-size: 0.82rem; color: var(--text-secondary);">Select Patient:</label>
+                                <select id="timelinePatientSelect" class="form-control"
+                                    style="width: auto; padding: 6px 12px;" onchange="loadTimeline()">
+                                    <option value="usr_pat_01">John Doe (PT-9901)</option>
+                                    <option value="usr_pat_02">Meera Patel (PT-9902)</option>
+                                    <option value="usr_pat_03">Robert Chen (PT-9903)</option>
+                                    <option value="usr_pat_04">Ayesha Khan (PT-9904)</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="alert-box alert-info" style="margin-bottom: 1.5rem;">
+                    <div id="timelineBenefitBox" class="alert-box alert-info eye-hidden" style="margin-bottom: 1.5rem;">
                         <span>💡</span>
                         <div>
-                            <strong>Clinical Benefit:</strong> By organizing a patient's historical reports
-                            chronologically with instant retrieval, attending physicians can review previous
-                            investigations before ordering new ones, directly fulfilling <strong>Objective 1: Reduce
-                                Repeated Diagnostic Tests</strong>.
+                            <strong>Clinical Benefit:</strong> Organizing historical reports chronologically with instant retrieval lets attending physicians review prior investigations across departments before ordering repeat diagnostic tests.
                         </div>
                     </div>
 
@@ -727,15 +744,22 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                     </div>
                 </div>
 
-                <div class="upload-grid">
+                <div id="uploadGridContainer" class="upload-grid demo-collapsed">
                     <!-- Left: Form -->
                     <div class="card">
                         <div class="card-header">
                             <div>
                                 <h3 class="card-title">Upload &amp; Anchor Diagnostic Report</h3>
-                                <p class="card-subtitle">Restricted to Lab Staff • Off-chain AES encryption + SHA-256
+                                <p class="card-subtitle">Restricted to Lab Staff • Off-chain AES-256-GCM encryption + SHA-256
                                     duplicate check + blockchain anchoring</p>
                             </div>
+                            <button type="button" id="btnToggleUploadDemo" class="eye-toggle-btn"
+                                data-eye-target="uploadDemoPanel" data-grid-toggle="uploadGridContainer"
+                                aria-expanded="false" title="Show/Hide Duplicate Engine Info & Demo Tools">
+                                <svg class="eye-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-icon-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                <span>Duplicate Engine &amp; Demo</span>
+                            </button>
                         </div>
 
                         <input type="hidden" id="activeLabRequestId" value="">
@@ -819,32 +843,30 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                         </form>
                     </div>
 
-                    <!-- Right: Duplicate Detection Demonstration -->
-                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <!-- Right: Duplicate Detection Tools (Hidden behind eye icon by default) -->
+                    <div id="uploadDemoPanel" class="card eye-hidden" style="display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
                             <div class="card-header">
                                 <div>
-                                    <h3 class="card-title">Objective 2: Duplicate Detection Engine</h3>
-                                    <p class="card-subtitle">Cryptographic SHA-256 fingerprint comparison prior to
-                                        blockchain recording</p>
+                                    <h3 class="card-title">SHA-256 Duplicate Detection Engine</h3>
+                                    <p class="card-subtitle">Cryptographic fingerprint comparison prior to
+                                        blockchain anchoring</p>
                                 </div>
                             </div>
 
                             <p
                                 style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                                When an authorized staff member attempts to upload a medical report, the backend
-                                computes its SHA-256 hash. If this hash already matches an existing block on the
-                                blockchain, the upload is rejected with <strong>HTTP 409 Conflict</strong>. This
-                                prevents redundant storage and guarantees a single verified reference for each
-                                diagnostic document.
+                                When an authorized lab technologist uploads a diagnostic report, the backend
+                                computes its SHA-256 digest. If that digest already matches an anchored block on the
+                                ledger, the upload is rejected with <strong>HTTP 409 Conflict</strong>, preventing
+                                redundant storage and guaranteeing one verified reference per document.
                             </p>
 
                             <div class="alert-box alert-info">
                                 <span>🧪</span>
                                 <div>
-                                    <strong>Try the Live Demo for Panel:</strong> Click the button below to simulate
-                                    uploading an identical report that already exists on the ledger. Watch the duplicate
-                                    prevention engine block it in real time!
+                                    <strong>Live Verification Test:</strong> Trigger a simulated duplicate upload below
+                                    to observe the SHA-256 deduplication gate reject an already-anchored report in real time.
                                 </div>
                             </div>
                         </div>
@@ -852,19 +874,19 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                         <div class="theme-subbox"
                             style="padding: 1.25rem; border-radius: var(--radius-md); margin-top: 1rem; border-left: 4px solid var(--accent-warning);">
                             <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.4rem;">
-                                🧪 Panel Demonstration Trigger (Duplicate Upload Check)
+                                🧪 Duplicate Upload Verification Trigger
                             </h4>
                             <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.85rem;">
-                                Simulate uploading an exact duplicate of John Doe's Fasting Glucose Report to see the SHA-256 gatekeeper reject it in real time:
+                                Simulate re-uploading an exact copy of John Doe's anchored Fasting Glucose Report to verify HTTP 409 duplicate blocking:
                             </p>
                             <button class="btn btn-edit"
                                 style="width: 100%; font-weight: 700; padding: 10px 14px;"
                                 onclick="simulateDuplicateUpload()">
-                                ⚠️ Test Duplicate Upload Rejection (HTTP 409 Demo)
+                                ⚠️ Test Duplicate Upload Rejection (HTTP 409)
                             </button>
                         </div>
 
-                        <!-- Demo Test Reports Kit for Panel Evaluation (Visible ONLY in DEMO_MODE) -->
+                        <!-- Sample Test Reports Kit (Visible inside panel when DEMO_MODE=true) -->
                         <div id="demoReportsKitCard" class="theme-subbox"
                             style="display: none; padding: 1.25rem; border-radius: var(--radius-md); margin-top: 1rem; border-left: 4px solid var(--accent-teal);">
                             <h4
@@ -872,8 +894,7 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                                 <span>📁</span> <span>Sample PDF Reports Kit (Download &amp; Test Upload)</span>
                             </h4>
                             <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.85rem;">
-                                Download these prepared PDF test files to demonstrate live upload and duplicate
-                                prevention to the panel:
+                                Download synthetic diagnostic PDFs to test live report upload and duplicate detection:
                             </p>
                             <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                                 <a href="/demo-reports/00_TEST_LIVE_UPLOAD_Complete_Blood_Count.pdf" download
@@ -907,16 +928,16 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
             </div>
 
             <!-- ==========================================
-                 TAB 3.5: RECEPTIONIST & HOSPITAL SETTINGS (PREPARED FOR NEXT PHASE)
+                 TAB 3.5: RECEPTIONIST & HOSPITAL SETTINGS
                  ========================================== -->
             <div id="receptionTab" class="tab-pane">
                 <div class="card">
                     <div class="card-header">
                         <div>
-                            <h3 class="card-title">SIT Students Hospital — Reception Desk &amp; Hospital Settings</h3>
-                            <p class="card-subtitle">Single-hospital configuration, multi-doctor routing rules, and prepared settings for the upcoming Receptionist &amp; OPD Front-Desk module</p>
+                            <h3 class="card-title">SIT Hospital — Reception Desk &amp; Hospital Settings</h3>
+                            <p class="card-subtitle">Single-hospital configuration, multi-doctor routing rules, and OPD front-desk workflow policies</p>
                         </div>
-                        <span class="status-pill status-completed">✓ Prepared for Next Project Phase</span>
+                        <span class="status-pill status-completed">✓ Active Hospital Configuration</span>
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
@@ -927,11 +948,11 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                             </h4>
                             <div class="form-group">
                                 <label class="form-label">Hospital Name</label>
-                                <input type="text" id="setHospName" class="form-control" value="SIT Students Hospital &amp; Health Center">
+                                <input type="text" id="setHospName" class="form-control" value="SIT Hospital &amp; Health Center">
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Campus Address &amp; Location</label>
-                                <input type="text" id="setHospAddress" class="form-control" value="B.H. Road, SIT Campus, Tumakuru - 572103, Karnataka">
+                                <label class="form-label">Hospital Address &amp; Location</label>
+                                <input type="text" id="setHospAddress" class="form-control" value="B.H. Road, Tumakuru - 572103, Karnataka">
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                                 <div class="form-group">
@@ -991,11 +1012,11 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                             </label>
                             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                                 <input type="checkbox" id="chkReceptionQueue" checked>
-                                <span>Enable Receptionist OPD token &amp; doctor assignment queue (Phase 2)</span>
+                                <span>Enable Receptionist OPD token &amp; doctor assignment queue</span>
                             </label>
                             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                                 <input type="checkbox" id="chkStudentUhid" checked>
-                                <span>Support SIT Student USN / UHID lookup at Reception Desk</span>
+                                <span>Support Patient UHID &amp; OPD Bill ID lookup at Reception Desk</span>
                             </label>
                         </div>
 
@@ -1066,8 +1087,8 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                 <div class="card">
                     <div class="card-header">
                         <div>
-                            <h3 class="card-title">SIT Students Hospital — Staff &amp; Patient Directory</h3>
-                            <p class="card-subtitle">Register and manage Doctors, Lab Technicians, and Patients inside SIT Students Hospital</p>
+                            <h3 class="card-title">SIT Hospital — Staff &amp; Patient Directory</h3>
+                            <p class="card-subtitle">Register and manage Doctors, Lab Technicians, and Patients inside SIT Hospital</p>
                         </div>
                         <button class="btn btn-secondary" onclick="loadAdminUsers()">🔄 Refresh Directory</button>
                     </div>
@@ -1092,77 +1113,84 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                         </div>
                     </div>
 
-                    <!-- Hospital AI Gateway & Gemini API Configuration Card -->
+                    <!-- Hospital AI Gateway & Gemini API Configuration Card (Controls hidden behind eye toggle by default) -->
                     <div class="theme-subbox"
-                        style="margin-bottom: 2rem; border-left: 4px solid var(--accent-teal); border-radius: var(--radius-md); padding: 1.5rem;">
+                        style="margin-bottom: 2rem; border-left: 4px solid var(--accent-teal); border-radius: var(--radius-md); padding: 1.25rem 1.5rem;">
                         <div
-                            style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-                            <div>
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                                    <span style="font-size: 1.35rem;">🤖</span>
-                                    <h4 style="font-size: 1.1rem; color: var(--accent-teal); margin: 0;">Hospital AI Clinical Gateway &amp;
-                                        Cloud Intelligence Configuration</h4>
-                                    <span id="adminAiStatusBadge" class="status-pill ai-badge-offline"
-                                        style="font-size: 0.72rem; padding: 2px 8px;">🟢 Offline Local NLP Active</span>
-                                </div>
-                                <p
-                                    style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.4;">
-                                    Configure Google Gemini API key to activate live cloud clinical summarization, or
-                                    run seamlessly with the built-in <strong>Local Clinical NLP Engine (Offline
-                                        Fallback)</strong>.
-                                </p>
+                            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <span style="font-size: 1.25rem;">🤖</span>
+                                <h4 style="font-size: 1.05rem; color: var(--accent-teal); margin: 0;">Hospital AI Clinical Gateway</h4>
+                                <span id="adminAiStatusBadge" class="status-pill ai-badge-offline"
+                                    style="font-size: 0.72rem; padding: 2px 8px;">🟢 Offline Local NLP Active</span>
                             </div>
-                            <button type="button" class="btn btn-secondary" onclick="loadAdminAiConfig()"
-                                style="font-size: 0.78rem; padding: 6px 12px;">
-                                🔄 Refresh AI Status
-                            </button>
-                        </div>
-
-                        <!-- Active Engine details bar -->
-                        <div class="card"
-                            style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
-                            <div>
-                                <div
-                                    style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">
-                                    Active Clinical Intelligence Engine</div>
-                                <div id="adminAiEngineName" class="ai-engine-offline"
-                                    style="font-size: 0.92rem; font-weight: 700; margin-top: 2px;">
-                                    Local Clinical NLP Engine (Offline Fallback)
-                                </div>
-                            </div>
-                            <div id="adminAiKeyStatus" class="ai-key-offline"
-                                style="font-size: 0.8rem; font-family: var(--font-mono); font-weight: 700;">
-                                Key: Not Configured (Offline Mode Active)
-                            </div>
-                        </div>
-
-                        <!-- API Key Input and Action Buttons -->
-                        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
-                            <div style="position: relative; flex: 1; min-width: 280px;">
-                                <input type="password" id="adminGeminiApiKeyInput" class="form-control"
-                                    placeholder="Paste Google Gemini API Key (e.g. AIzaSy...)"
-                                    style="padding-right: 42px; font-family: var(--font-mono); font-size: 0.85rem;">
-                                <button type="button" onclick="toggleApiKeyVisibility()"
-                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; padding: 4px;"
-                                    title="Show/Hide API Key">
-                                    👁️
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button type="button" class="eye-toggle-btn" data-eye-target="adminAiGatewayBody" aria-expanded="false" title="Show/Hide AI Clinical Gateway Configuration">
+                                    <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                    <span>Configure AI</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="loadAdminAiConfig()"
+                                    style="font-size: 0.76rem; padding: 5px 10px;">
+                                    🔄 Refresh
                                 </button>
                             </div>
-                            <button type="button" id="btnSaveAiKey" class="btn btn-primary"
-                                onclick="saveAdminAiConfig()"
-                                style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
-                                ⚡ Test &amp; Activate Gemini AI
-                            </button>
-                            <button type="button" id="btnResetAiKey" class="btn btn-secondary"
-                                onclick="resetAdminAiConfig()"
-                                style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
-                                🔄 Revert to Offline Mode
-                            </button>
                         </div>
 
-                        <!-- Status / Verification Feedback Alert -->
-                        <div id="adminAiFeedbackAlert"
-                            style="display: none; margin-top: 1rem; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.4;">
+                        <div id="adminAiGatewayBody" class="eye-hidden" style="margin-top: 1rem;">
+                            <p
+                                style="font-size: 0.82rem; color: var(--text-secondary); margin: 0 0 1rem 0; line-height: 1.4;">
+                                Configure Google Gemini API key to activate live cloud clinical summarization, or
+                                run seamlessly with the built-in <strong>Local Clinical NLP Engine (Offline
+                                    Fallback)</strong>.
+                            </p>
+
+                            <!-- Active Engine details bar -->
+                            <div class="card"
+                                style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
+                                <div>
+                                    <div
+                                        style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">
+                                        Active Clinical Intelligence Engine</div>
+                                    <div id="adminAiEngineName" class="ai-engine-offline"
+                                        style="font-size: 0.92rem; font-weight: 700; margin-top: 2px;">
+                                        Local Clinical NLP Engine (Offline Fallback)
+                                    </div>
+                                </div>
+                                <div id="adminAiKeyStatus" class="ai-key-offline"
+                                    style="font-size: 0.8rem; font-family: var(--font-mono); font-weight: 700;">
+                                    Key: Not Configured (Offline Mode Active)
+                                </div>
+                            </div>
+
+                            <!-- API Key Input and Action Buttons -->
+                            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                                <div style="position: relative; flex: 1; min-width: 280px;">
+                                    <input type="password" id="adminGeminiApiKeyInput" class="form-control"
+                                        placeholder="Paste Google Gemini API Key (e.g. AIzaSy...)"
+                                        style="padding-right: 42px; font-family: var(--font-mono); font-size: 0.85rem;">
+                                    <button type="button" onclick="toggleApiKeyVisibility()"
+                                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; padding: 4px;"
+                                        title="Show/Hide API Key">
+                                        👁️
+                                    </button>
+                                </div>
+                                <button type="button" id="btnSaveAiKey" class="btn btn-primary"
+                                    onclick="saveAdminAiConfig()"
+                                    style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                    ⚡ Test &amp; Activate Gemini AI
+                                </button>
+                                <button type="button" id="btnResetAiKey" class="btn btn-secondary"
+                                    onclick="resetAdminAiConfig()"
+                                    style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                    🔄 Revert to Offline Mode
+                                </button>
+                            </div>
+
+                            <!-- Status / Verification Feedback Alert -->
+                            <div id="adminAiFeedbackAlert"
+                                style="display: none; margin-top: 1rem; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.4;">
+                            </div>
                         </div>
                     </div>
 
@@ -1346,12 +1374,21 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                                 linking</p>
                         </div>
 
-                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
                             <button class="btn btn-secondary" onclick="verifyChainIntegrity()">🔍 Audit Chain
                                 Integrity</button>
-                            <button id="btnDemoTamperChain" class="btn btn-tamper" style="display: none;" onclick="triggerTamperSimulation()">⚠️ Simulate Block
-                                Tampering</button>
-                            <button id="btnDemoRestoreChain" class="btn btn-secondary" style="display: none;" onclick="restoreChain()">🔄 Restore Valid Ledger</button>
+                            <button type="button" id="btnToggleBlockchainDemo" class="eye-toggle-btn eye-hidden"
+                                data-eye-target="blockchainDemoControls" aria-expanded="false"
+                                title="Show/Hide Tamper Simulation Controls">
+                                <svg class="eye-icon-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-icon-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                <span>Tamper Test</span>
+                            </button>
+                            <span id="blockchainDemoControls" class="eye-hidden" style="display: inline-flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <button id="btnDemoTamperChain" class="btn btn-tamper" onclick="triggerTamperSimulation()">⚠️ Simulate Block
+                                    Tampering</button>
+                                <button id="btnDemoRestoreChain" class="btn btn-secondary" onclick="restoreChain()">🔄 Restore Valid Ledger</button>
+                            </span>
                         </div>
                     </div>
 
@@ -1590,7 +1627,7 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                 QR Code</h3>
             <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
                 Scan with any smartphone camera to verify authentic document provenance against the immutable blockchain
-                ledger (Feature 7.1).
+                ledger.
             </p>
 
             <div
@@ -1644,8 +1681,7 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
             <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
             <h3 style="font-size: 1.3rem; margin-bottom: 0.25rem;">Create Time-Expiring Access Link</h3>
             <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Share diagnostic report with consulting physician with automatic cryptographic token expiry (Feature
-                7.2)
+                Share diagnostic report with a consulting physician using an automatic cryptographic token expiry.
             </p>
 
             <form id="shareLinkForm">
@@ -1658,7 +1694,7 @@ Tab. Pantoprazole 40mg | 1-0-0 | 5 Days | Before Breakfast</textarea>
                 <div class="form-group">
                     <label class="form-label">Authorized Duration Before Expiry (Max 24 Hours)</label>
                     <select id="shareDuration" class="form-control">
-                        <option value="2">2 Minutes (Quick Demo for Panel Evaluation)</option>
+                        <option value="2">2 Minutes (Short Consultation Window)</option>
                         <option value="15">15 Minutes</option>
                         <option value="60" selected>1 Hour (Standard Consultation)</option>
                         <option value="1440">24 Hours (Maximum Permitted Window)</option>

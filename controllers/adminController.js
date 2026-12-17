@@ -139,7 +139,7 @@ function registerUser(req, res) {
         if (role === 'Doctor') {
             newUser.id = `usr_doc_${timestamp}`;
             newUser.department = department || 'General Medicine';
-            newUser.hospital = hospital || 'SIT Students Hospital';
+            newUser.hospital = hospital || 'SIT Hospital';
             newUser.license = doctorLicense || `MC-2026-${crypto.randomInt(1000, 9999)}`;
         } else if (role === 'Patient') {
             const existingPatients = db.getAllUsers().filter(u => u.role === 'Patient');
@@ -158,13 +158,14 @@ function registerUser(req, res) {
 
             oneTimeAccessCode = generateAccessCode(8);
             newUser.accessCodeHash = hashPassword(oneTimeAccessCode);
+            newUser.accessCodeEncrypted = encryptBuffer(Buffer.from(oneTimeAccessCode, 'utf8')).toString('base64');
             newUser.accessCodeExpiresAt = new Date(Date.now() + ACCESS_CODE_TTL_MS).toISOString();
             newUser.accessCodeUsed = false;
         } else if (role === 'Receptionist') {
             newUser.id = `usr_rec_${timestamp}`;
             newUser.designation = designation || 'OPD Receptionist & Billing Executive';
             newUser.department = department || 'Front Desk & Patient Registration';
-            newUser.hospital = 'SIT Students Hospital';
+            newUser.hospital = 'SIT Hospital';
             newUser.nodeId = 'NODE-PHARM-01';
         } else if (role === 'Lab Staff') {
             newUser.id = `usr_lab_${timestamp}`;
@@ -173,7 +174,7 @@ function registerUser(req, res) {
             newUser.license = labLicense || `LAB-TECH-${crypto.randomInt(100, 999)}`;
         } else if (role === 'Admin') {
             newUser.id = `usr_adm_${timestamp}`;
-            newUser.institution = 'SIT Students Hospital Administration';
+            newUser.institution = 'SIT Hospital Administration';
         }
 
         const created = db.addUser(newUser);
@@ -462,6 +463,7 @@ function registerPatientAtReception(req, res) {
             email: `${cleanSlug}.${nextIndex}.${crypto.randomBytes(2).toString('hex')}@sit.ac.in`,
             passwordHash: hashPassword(unguessableFallbackPass),
             accessCodeHash: hashPassword(oneTimeAccessCode),
+            accessCodeEncrypted: encryptBuffer(Buffer.from(oneTimeAccessCode, 'utf8')).toString('base64'),
             accessCodeExpiresAt,
             accessCodeUsed: false,
             mustChangePassword: true,
@@ -480,7 +482,7 @@ function registerPatientAtReception(req, res) {
             visitReason: visitReason || 'General OPD Consultation',
             billAmount: billAmount || 'Rs. 350',
             registeredBy: `${req.user.name} (${req.user.role})`,
-            hospital: 'SIT Students Hospital',
+            hospital: 'SIT Hospital',
             createdAt: new Date().toISOString()
         };
 
@@ -539,6 +541,7 @@ function resetPatientAccessCode(req, res) {
 
         db.updateUser(patient.id, {
             accessCodeHash: hashPassword(oneTimeAccessCode),
+            accessCodeEncrypted: encryptBuffer(Buffer.from(oneTimeAccessCode, 'utf8')).toString('base64'),
             accessCodeExpiresAt,
             accessCodeUsed: false,
             mustChangePassword: true,
@@ -585,8 +588,23 @@ async function downloadReceptionBillPDF(req, res) {
             return res.status(403).json({ success: false, message: 'Access denied. You are not authorized to download this bill.' });
         }
 
+        let printableAccessCode = null;
+        let accessCodeStatus = 'UNAVAILABLE';
+        if (patient.accessCodeUsed) {
+            accessCodeStatus = 'ALREADY_ACTIVATED';
+        } else if (patient.accessCodeExpiresAt && new Date(patient.accessCodeExpiresAt).getTime() <= Date.now()) {
+            accessCodeStatus = 'EXPIRED';
+        } else if (patient.accessCodeEncrypted) {
+            try {
+                printableAccessCode = decryptBuffer(Buffer.from(patient.accessCodeEncrypted, 'base64')).toString('utf8');
+                accessCodeStatus = 'ACTIVE';
+            } catch (_) {
+                printableAccessCode = null;
+            }
+        }
+
         const hostUrl = req.protocol + '://' + req.get('host');
-        const pdfBuffer = await generateReceptionBillPDF(patient, hostUrl, null);
+        const pdfBuffer = await generateReceptionBillPDF(patient, hostUrl, printableAccessCode, { accessCodeStatus });
         const safeBill = sanitizeDownloadFilename(`SIT_Hospital_OPD_Bill_${patient.billNumber || patient.patientId || 'BILL'}.pdf`, 'SIT_Hospital_OPD_Bill.pdf');
 
         res.setHeader('Content-Type', 'application/pdf');

@@ -746,6 +746,10 @@ body {
     gap: 2rem;
 }
 
+.upload-grid.demo-collapsed {
+    grid-template-columns: 1fr;
+}
+
 @media (max-width: 900px) {
     .upload-grid {
         grid-template-columns: 1fr;
@@ -2025,6 +2029,81 @@ body.dark-mode .verify-live-hash-live { color: #38bdf8; }
 body.dark-mode .verify-live-hash-anchored { color: #34d399; }
 body.dark-mode .verify-live-fail-desc { color: #fca5a5; }
 body.dark-mode .verify-live-error { color: #f87171; }
+
+/* ==========================================================================
+   EYE-ICON TOGGLE BUTTONS & COLLAPSIBLE DEMO / AI HELPER PANELS
+   ========================================================================== */
+.eye-hidden {
+    display: none !important;
+}
+
+.eye-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-2);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.eye-toggle-btn:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+    background: rgba(13, 148, 136, 0.08);
+}
+
+.eye-toggle-btn.active {
+    border-color: var(--accent-teal);
+    background: rgba(13, 148, 136, 0.14);
+    color: var(--accent-teal);
+}
+
+.eye-toggle-btn .eye-icon-closed {
+    display: none;
+}
+
+.eye-toggle-btn.active .eye-icon-open {
+    display: none;
+}
+
+.eye-toggle-btn.active .eye-icon-closed {
+    display: inline-block;
+}
+
+.eye-toggle-btn.eye-compact {
+    padding: 4px 9px;
+    font-size: 0.72rem;
+}
+
+.ai-insight-toggle-row {
+    margin: 8px 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+body.dark-mode .eye-toggle-btn {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .eye-toggle-btn:hover,
+body.dark-mode .eye-toggle-btn.active {
+    border-color: #2dd4bf;
+    background: rgba(20, 184, 166, 0.18);
+    color: #5eead4;
+}
 
 
 

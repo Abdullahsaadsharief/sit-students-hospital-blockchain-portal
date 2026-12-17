@@ -837,6 +837,93 @@ body.dark-mode .reception-preview-banner {
 body.dark-mode .reception-preview-banner h4 { color: #fcd34d !important; }
 body.dark-mode .reception-preview-banner p { color: #fde68a !important; }
 
+/* Eye-icon reveal toggle & collapsible demo/helper regions */
+.eye-hidden {
+    display: none !important;
+}
+
+.eye-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-soft, #f1f5f9);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1;
+}
+
+.eye-toggle-btn:hover {
+    border-color: var(--teal-primary, #0d9488);
+    color: var(--teal-primary, #0d9488);
+    background: rgba(13, 148, 136, 0.08);
+}
+
+.eye-toggle-btn.active {
+    border-color: var(--teal-primary, #0d9488);
+    background: rgba(13, 148, 136, 0.14);
+    color: #0f766e;
+}
+
+.eye-toggle-btn .eye-icon-closed {
+    display: none;
+}
+
+.eye-toggle-btn.active .eye-icon-open {
+    display: none;
+}
+
+.eye-toggle-btn.active .eye-icon-closed {
+    display: inline-block;
+}
+
+body.dark-mode .eye-toggle-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .eye-toggle-btn:hover,
+body.dark-mode .eye-toggle-btn.active {
+    border-color: #14b8a6;
+    background: rgba(20, 184, 166, 0.2);
+    color: #5eead4;
+}
+
+/* Reception Desk clipboard toast notification */
+.rec-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #14b8a6;
+    border-left: 4px solid #14b8a6;
+    border-radius: 8px;
+    padding: 0.85rem 1.15rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+    font-size: 0.86rem;
+    font-weight: 600;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.rec-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
 @media (max-width: 960px) {
     .hero-grid,
     .wings-grid,

@@ -16,6 +16,7 @@ function sanitizeUser(user, options = false) {
         password,
         passwordHash,
         accessCodeHash,
+        accessCodeEncrypted,
         accessCodeExpiresAt,
         accessCodeUsed,
         accessCodeUsedAt,
